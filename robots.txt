@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bewareofme.app/sitemap.xml

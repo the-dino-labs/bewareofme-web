@@ -1,0 +1,235 @@
+# -*- coding: utf-8 -*-
+import os, sys, html
+sys.path.insert(0, os.path.dirname(__file__))
+from content import T, LANGS, SHORT, ADDRESS, EMAIL, UPDATED, KW
+from privacy_texts import PR
+
+OUT = sys.argv[1]
+PREVIEW = len(sys.argv) > 2 and sys.argv[2] == 'preview'
+SITE = "https://bewareofme.app/"
+PAGES = {"home": "", "privacy": "privacy/", "support": "support/", "legal": "legal-notice/"}
+
+
+def url(code, page):
+    prefix = dict((c, p) for c, p, *_ in LANGS)[code]
+    return "/" + prefix + PAGES[page]
+
+
+CUR = [""]  # directory of the page being written, e.g. "pt-br/privacy/"
+
+
+def rel(target):
+    """Relative link from the current page to an absolute site path."""
+    if not target.startswith("/") or CUR[0] is None:
+        return target
+    depth = CUR[0].count("/")
+    out = "../" * depth + target.lstrip("/")
+    if out == "" : out = "./"
+    if out.endswith("/") or out == "./":
+        out += "index.html" if PREVIEW else ""
+    return out
+
+
+def head(code, page, title, desc, depth):
+    lang = dict((c, h) for c, _, h, *_ in LANGS)[code]
+    og = dict((c, o) for c, _, _, _, o in LANGS)[code]
+    alts = "\n".join(f'  <link rel="alternate" hreflang="{h}" href="{SITE.rstrip("/")}{url(c, page)}">' for c, _, h, *_ in LANGS)
+    alts += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE.rstrip("/")}{url("en", page)}">'
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="canonical" href="{SITE.rstrip('/')}{url(code, page)}">
+{alts}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Beware of Me">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:url" content="{SITE.rstrip('/')}{url(code, page)}">
+  <meta property="og:image" content="{SITE}assets/img/og-{code}.jpg">
+  <meta property="og:locale" content="{og}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FBF7F4">
+  <link rel="icon" href="{rel("/assets/img/bewareofme-mark.svg")}" type="image/svg+xml">
+  <link rel="icon" href="{rel("/assets/img/favicon-32.png")}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{rel("/assets/img/apple-touch-icon.png")}">
+  <link rel="preload" href="{rel("/assets/fonts/youngserif-latin.woff2")}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{rel("/assets/style.css")}">
+</head>
+<body>
+"""
+
+
+def header(code, page):
+    t = T[code]
+    items = []
+    for c, _, h, label, _ in LANGS:
+        cur = ' aria-current="true"' if c == code else ""
+        items.append(f'<li><a href="{rel(url(c, page))}" hreflang="{h}" lang="{h}" title="{label}"{cur}>{SHORT[c]}</a></li>')
+    return f"""<a class="skip" href="#main">{t['skip']}</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="{rel(url(code, 'home'))}"><img src="{rel("/assets/img/bewareofme-lockup-horizontal.svg")}" alt="Beware of Me" width="492" height="96"></a>
+    <nav aria-label="{t['lang_label']}"><ul class="langs">{''.join(items)}</ul></nav>
+  </div>
+</header>
+<main id="main">
+"""
+
+
+def footer(code):
+    t = T[code]
+    return f"""</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <img class="mark" src="{rel("/assets/img/bewareofme-mark.svg")}" alt="" width="44" height="44">
+      <p style="margin:0">{t['footer_made']}</p>
+      <small>{t['footer_med']}</small>
+      <small>© 2026 The Dino Labs LLC</small>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="{rel(url(code, 'privacy'))}">{t['nav_privacy']}</a></li>
+        <li><a href="{rel(url(code, 'support'))}">{t['nav_support']}</a></li>
+        <li><a href="{rel(url(code, 'legal'))}">{t['nav_legal']}</a></li>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def home(code):
+    t = T[code]
+    kw = KW[code]
+    def h(key):
+        return t[key].replace(kw[key], f'<span class="green">{kw[key]}</span>', 1)
+    btns = "".join(
+        f'<button type="button" class="lvl" data-msg="{html.escape(t["msgs"][i])}" aria-pressed="{"true" if i == 2 else "false"}">'
+        f'<span class="bar"><span style="width:{w}%;background:{col}"></span></span><strong>{n}</strong><small>{s}</small></button>'
+        for i, (n, s, w, col) in enumerate(t["levels"]))
+    shots = "".join(
+        f'<img src="{rel(f"/assets/img/shot-{code}-{n}.webp")}" alt="{html.escape(a)}" width="540" height="960" loading="lazy">'
+        for n, a in zip((2, 3, 4, 7), t["shots_alt"]))
+    cards = "".join(f'<div class="card"><h3>{hd}</h3><p>{p}</p></div>' for hd, p in t["cards"])
+    plus = "".join(f"<li>{x}</li>" for x in t["plus_items"])
+    body = f"""<section class="hero">
+  <i class="tile" style="width:200px;height:200px;background:var(--mosaic-lime);right:-60px;top:20px;opacity:.5"></i>
+  <i class="tile" style="width:120px;height:120px;background:var(--mosaic-butter);left:-40px;bottom:30px;opacity:.6"></i>
+  <div class="wrap">
+    <div>
+      <h1>{t['hero_h1']}</h1>
+      <p class="lead">{t['hero_lead']}</p>
+      <p class="soon">{t['soon']}</p>
+    </div>
+    <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>{h('levels_h2')}</h2>
+    <p>{t['levels_p']}</p>
+    <div class="levels">{btns}</div>
+    <div class="bubble"><p id="msg">{html.escape(t['msgs'][2])}</p><small>{t['sent_via']}</small></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>{t['shots_h2']}</h2>
+    <div class="cards">{cards}</div>
+    <div class="shots">{shots}</div>
+  </div>
+</section>
+<section class="private">
+  <div class="wrap">
+    <h2>{t['private_h2']}</h2>
+    <p>{t['private_p']}</p>
+    <p><a href="{rel(url(code, 'privacy'))}">{t['private_link']}</a></p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="plus">
+      <div><h2>{h('plus_h2')}</h2><p style="margin:0">{t['plus_p']}</p></div>
+      <ul>{plus}</ul>
+    </div>
+  </div>
+</section>
+<script src="{rel('/assets/site.js')}" defer></script>
+"""
+    return head(code, "home", t["home_title"], t["home_desc"], 0).replace("<body>", '<body class="home">') + header(code, "home") + body + footer(code)
+
+
+def doc(code, page, title, desc, inner):
+    t = T[code]
+    return (head(code, page, f"{title} · Beware of Me", desc, 1) + header(code, page) +
+            f'<article class="doc"><div class="wrap">\n<h1>{title}</h1>\n{inner}\n</div></article>\n' + footer(code))
+
+
+def privacy(code):
+    t = T[code]
+    p = PR[code]
+    email_lbl = {"en": "Email", "pt-br": "E-mail", "pt-pt": "E-mail", "de": "E-Mail"}[code]
+    ctrl = f'<p>The Dino Labs LLC<br>{ADDRESS.replace("<br>USA", ", USA")}<br>{email_lbl}: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'
+    secs = "".join(f"<h2>{i}. {h}</h2>\n{body.replace('{ctrl}', ctrl).replace('{email}', EMAIL)}\n" for i, (h, body) in enumerate(p["sections"], 1))
+    inner = f'<p class="updated"><em>{p["updated_label"]}: {p["updated"]}</em></p>\n{secs}'
+    return doc(code, "privacy", t["pr_title"], t["pr_desc"], inner)
+
+
+def support(code):
+    t = T[code]
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
+    inner = f"""<p style="font-size:21px">{t['sup_lead']}</p>
+<div class="contact"><p style="margin:0 0 4px">{t['sup_contact']}</p><a href="mailto:{EMAIL}?subject=Beware%20of%20Me">{EMAIL}</a></div>
+<h2>{t['faq_h2']}</h2>
+<div class="faq">{faq}</div>"""
+    return doc(code, "support", t["sup_title"], t["sup_desc"], inner)
+
+
+def legal(code):
+    t = T[code]
+    inner = f"""<p>{t['leg_publisher']}</p>
+<address><strong>The Dino Labs LLC</strong><br>{ADDRESS}</address>
+<p>{t['leg_rep']}: Mikail Akcocuk</p>
+<h2>{t['leg_contact']}</h2>
+<p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<h2>{t['leg_resp']}</h2>
+<address>Mikail Akcocuk<br>The Dino Labs LLC<br>{ADDRESS}</address>"""
+    return doc(code, "legal", t["leg_title"], t["leg_desc"], inner)
+
+
+def write(relpath, text):
+    p = os.path.join(OUT, relpath)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+for code, prefix, *_ in LANGS:
+    for sub, fn in (("", home), ("privacy/", privacy), ("support/", support), ("legal-notice/", legal)):
+        CUR[0] = prefix + sub
+        write(prefix + sub + "index.html", fn(code))
+CUR[0] = ""
+
+# 404 (English, links to every language home). Absolute links: it is served at any missing path.
+CUR[0] = None
+t = T["en"]
+nf_links = " · ".join(f'<a href="{rel(url(c, "home"))}">{label}</a>' for c, _, _, label, _ in LANGS)
+write("404.html", "\n".join(l for l in head("en", "home", "Page not found · Beware of Me", t["nf_p"], 0).split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l and 'og:url' not in l).replace("<head>", '<head>\n  <meta name="robots" content="noindex">') + header("en", "home") +
+      f'<article class="doc"><div class="wrap"><h1>{t["nf_title"]}</h1><p>{t["nf_p"]}</p><p>{nf_links}</p></div></article>\n' + footer("en"))
+
+CUR[0] = ""
+urls = [SITE.rstrip("/") + url(c, p) for c, *_ in LANGS for p in PAGES]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+write("CNAME", "bewareofme.app\n")
+write(".nojekyll", "")
+print("built", len(urls), "pages")
