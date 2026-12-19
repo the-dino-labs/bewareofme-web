@@ -43,7 +43,7 @@ T["en"] = dict(
     private_link="Read the privacy policy",
     plus_h2="Plus: pay once, use forever.",
     plus_p="Less than a coffee, just once. Similar apps charge every month.",
-    plus_items=["A different message style for each person", "More message themes: weather, animals or your own emojis", "More ready-made phrases and request kits", "One-time purchase, no subscription"],
+    plus_items=["A different message style for each person", "More message themes: weather, animals or your own emojis", "More ready-made phrases and request kits", "Edit the text before sending", "Send without the image and without the app mark", "One-time purchase, no subscription"],
     # support
     sup_title="Support", sup_desc="Help with Beware of Me, and how to reach us.",
     sup_lead="Something not working, or an idea for the app? Write to us. A real person reads every message.",
@@ -110,7 +110,7 @@ T["pt-br"] = dict(
     private_link="Leia a política de privacidade",
     plus_h2="Plus: pague uma vez, use para sempre.",
     plus_p="Menos que um café, uma vez só. Apps parecidos cobram todo mês.",
-    plus_items=["Um estilo de mensagem diferente para cada pessoa", "Mais temas de mensagem: clima, bichos ou seus próprios emojis", "Mais frases prontas e kits de pedidos", "Compra única, sem assinatura"],
+    plus_items=["Um estilo de mensagem diferente para cada pessoa", "Mais temas de mensagem: clima, bichos ou seus próprios emojis", "Mais frases prontas e kits de pedidos", "Edite o texto antes de enviar", "Envie sem a imagem e sem a marca do app", "Compra única, sem assinatura"],
     sup_title="Suporte", sup_desc="Ajuda com o Beware of Me e como falar com a gente.",
     sup_lead="Algo não funciona, ou tem uma ideia para o app? Escreva pra gente. Uma pessoa de verdade lê cada mensagem.",
     sup_contact="Mande um e-mail",
@@ -174,7 +174,7 @@ T["pt-pt"] = dict(
     private_link="Ler a política de privacidade",
     plus_h2="Plus: pague uma vez, use para sempre.",
     plus_p="Menos do que um café, uma só vez. Apps semelhantes cobram todos os meses.",
-    plus_items=["Um estilo de mensagem diferente para cada pessoa", "Mais temas de mensagem: tempo, animais ou os seus próprios emojis", "Mais frases prontas e kits de pedidos", "Compra única, sem subscrição"],
+    plus_items=["Um estilo de mensagem diferente para cada pessoa", "Mais temas de mensagem: tempo, animais ou os seus próprios emojis", "Mais frases prontas e kits de pedidos", "Edite o texto antes de enviar", "Envie sem a imagem e sem a marca da app", "Compra única, sem subscrição"],
     sup_title="Apoio", sup_desc="Ajuda com o Beware of Me e como nos contactar.",
     sup_lead="Algo não funciona, ou tem uma ideia para a app? Escreva-nos. Uma pessoa a sério lê cada mensagem.",
     sup_contact="Enviar e-mail",
@@ -238,7 +238,7 @@ T["de"] = dict(
     private_link="Zur Datenschutzerklärung",
     plus_h2="Plus: einmal zahlen, für immer nutzen.",
     plus_p="Weniger als ein Kaffee, nur ein Mal. Ähnliche Apps kosten jeden Monat.",
-    plus_items=["Ein eigener Nachrichten-Stil für jede Person", "Mehr Themen: Wetter, Tiere oder deine eigenen Emojis", "Mehr fertige Sätze und Bitten-Kits", "Einmalkauf, kein Abo"],
+    plus_items=["Ein eigener Nachrichten-Stil für jede Person", "Mehr Themen: Wetter, Tiere oder deine eigenen Emojis", "Mehr fertige Sätze und Bitten-Kits", "Text vor dem Senden bearbeiten", "Ohne Bild und ohne App-Hinweis senden", "Einmalkauf, kein Abo"],
     sup_title="Hilfe", sup_desc="Hilfe zu Beware of Me und wie du uns erreichst.",
     sup_lead="Etwas funktioniert nicht, oder du hast eine Idee für die App? Schreib uns. Jede Nachricht liest ein echter Mensch.",
     sup_contact="Schreib uns",
@@ -284,7 +284,7 @@ X = {
    styles_h2="Same news. Your tone.", styles_p="Five message styles. With Plus, a different one for each person.", sample="Sample messages",
    styles=[("Caring", "💛 My battery's low today. A quiet evening would mean a lot."), ("Direct", "Low energy today. I need a quiet evening."), ("Playful", "🍫 Battery at 20%. Approach with snacks."), ("Few words", "Low. Quiet evening, please."), ("Poetic", "Running on a dim light today. Some quiet would help me glow again.")],
    priv_h2="Your levels stay on your phone.", priv_facts=["No account", "No tracking", "No ads", "No servers with your data"],
-   langs_h2="Your language. Theirs too.", langs_p="Use the app in one language and send messages in another. Your people read it in the language they speak.",
+   langs_h2="Your language. Theirs too.", langs_p="Use the app in one language and send messages in another. Each person can get them in their own language: English for one, German or Portuguese for another.",
  ),
  "pt-br": dict(
    today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · quem recebe não precisa do app",
@@ -293,7 +293,7 @@ X = {
    styles_h2="A mesma notícia. No seu tom.", styles_p="Cinco estilos de mensagem. Com o Plus, um diferente para cada pessoa.", sample="Mensagens de exemplo",
    styles=[("Carinhoso", "💛 Minha bateria está fraca hoje. Uma noite tranquila faria toda a diferença."), ("Direto", "Pouca energia hoje. Preciso de uma noite tranquila."), ("Bem-humorado", "🍫 Bateria em 20%. Chegue com petiscos."), ("Poucas palavras", "Fraca. Noite tranquila, por favor."), ("Poético", "Hoje brilho com luz baixa. Um pouco de silêncio me ajuda a acender de novo.")],
    priv_h2="Seus níveis ficam no seu celular.", priv_facts=["Sem conta", "Sem rastreamento", "Sem anúncios", "Sem servidores com seus dados"],
-   langs_h2="Seu idioma. E o deles.", langs_p="Use o app num idioma e envie as mensagens em outro. Quem recebe lê no idioma que fala.",
+   langs_h2="Seu idioma. E o deles.", langs_p="Use o app num idioma e envie as mensagens em outro. Cada pessoa pode receber no seu próprio idioma: inglês para uma, alemão ou português para outra.",
  ),
  "pt-pt": dict(
    today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · quem recebe não precisa da app",
@@ -302,7 +302,7 @@ X = {
    styles_h2="A mesma notícia. No seu tom.", styles_p="Cinco estilos de mensagem. Com o Plus, um diferente para cada pessoa.", sample="Mensagens de exemplo",
    styles=[("Carinhoso", "💛 A minha bateria está em baixo hoje. Uma noite calma fazia toda a diferença."), ("Direto", "Pouca energia hoje. Preciso de uma noite calma."), ("Bem-humorado", "🍫 Bateria a 20%. Aproximar com snacks."), ("Poucas palavras", "Em baixo. Noite calma, por favor."), ("Poético", "Hoje brilho com luz fraca. Um pouco de sossego ajuda-me a acender outra vez.")],
    priv_h2="Os seus níveis ficam no seu telemóvel.", priv_facts=["Sem conta", "Sem rastreamento", "Sem anúncios", "Sem servidores com os seus dados"],
-   langs_h2="A sua língua. E a deles.", langs_p="Use a app numa língua e envie as mensagens noutra. Quem recebe lê na língua que fala.",
+   langs_h2="A sua língua. E a deles.", langs_p="Use a app numa língua e envie as mensagens noutra. Cada pessoa pode receber na sua própria língua: inglês para uma, alemão ou português para outra.",
  ),
  "de": dict(
    today="Heute", pick="Tippe auf ein Level", sent_via="Per WhatsApp gesendet · die anderen brauchen die App nicht",
@@ -311,7 +311,7 @@ X = {
    styles_h2="Dieselbe Nachricht. Dein Ton.", styles_p="Fünf Nachrichten-Stile. Mit Plus für jede Person ein eigener.", sample="Beispielnachrichten",
    styles=[("Liebevoll", "💛 Mein Akku ist heute schwach. Ein ruhiger Abend würde mir viel bedeuten."), ("Direkt", "Wenig Energie heute. Ich brauche einen ruhigen Abend."), ("Mit Humor", "🍫 Akku bei 20 %. Nur mit Snacks nähern."), ("Kurz und knapp", "Schwach. Ruhiger Abend, bitte."), ("Poetisch", "Heute leuchte ich nur gedimmt. Ein wenig Ruhe, und ich strahle wieder.")],
    priv_h2="Deine Level bleiben auf deinem Handy.", priv_facts=["Kein Konto", "Kein Tracking", "Keine Werbung", "Keine Server mit deinen Daten"],
-   langs_h2="Deine Sprache. Und ihre.", langs_p="Nutze die App in einer Sprache und schick Nachrichten in einer anderen. Deine Leute lesen sie in ihrer Sprache.",
+   langs_h2="Deine Sprache. Und ihre.", langs_p="Nutze die App in einer Sprache und schick Nachrichten in einer anderen. Jede Person kann sie in ihrer eigenen Sprache bekommen: Englisch für die eine, Deutsch oder Portugiesisch für die andere.",
  ),
 }
 for _c in X: T[_c].update(X[_c])
