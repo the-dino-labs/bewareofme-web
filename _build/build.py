@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, sys, html
+import hashlib, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from content import T, LANGS, SHORT, ADDRESS, EMAIL, UPDATED, KW
 from privacy_texts import PR
@@ -15,6 +15,9 @@ def url(code, page):
     prefix = dict((c, p) for c, p, *_ in LANGS)[code]
     return "/" + prefix + PAGES[page]
 
+
+# Changes whenever the stylesheet does, so browsers never mix a new page with an old stylesheet.
+CSS_V = hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 CUR = [""]  # directory of the page being written, e.g. "pt-br/privacy/"
 
@@ -58,7 +61,7 @@ def head(code, page, title, desc, depth):
   <link rel="icon" href="{rel("/assets/img/favicon-32.png")}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{rel("/assets/img/apple-touch-icon.png")}">
   <link rel="preload" href="{rel("/assets/fonts/youngserif-latin.woff2")}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{rel("/assets/style.css")}">
+  <link rel="stylesheet" href="{rel("/assets/style.css")}?v={CSS_V}">
 </head>
 <body>
 """
