@@ -38,20 +38,9 @@ T["en"] = dict(
     soon="Out now on Android. iPhone coming soon.",
     hero_alt="The Beware of Me app: How's your energy today? Low, I need help.",
     levels_h2="How's your energy today?",
-    levels_p="Pick a level, add a reason or a small request if you like, and send it. One tap. No long texts.",
-    levels=[("Fully charged", "Bring it on", 100, "#5FB083"), ("Half way", "Go easy on me", 55, "#E9C95A"),
-            ("Running low", "A little help, please", 30, "#F0A85A"), ("Running on empty", "Approach with snacks", 10, "#E0796B")],
-    shots_h2="Say it your way.",
+    levels_p="Nobody runs at 100% every day. Pick your level and your look, add a reason or a small request if you like, and send it.", theme_label="How your energy looks",
     shots_alt=["Add a reason or a request", "Send it with any app", "Ready for PMS, period and perimenopause", "Message styles: caring, direct or playful"],
-    cards=[("Any app", "WhatsApp, Telegram, Signal, SMS, email or your Stories. Only you need Beware of Me. The people you write to don't have to install it."),
-           ("Your style", "Five message styles: caring, direct, playful, few words or poetic. The same news, in the tone that fits you."),
-           ("Your language. Theirs too.", "English, Português (Brasil), Português (Portugal) and Deutsch. Messages can go out in the language your people speak.")],
-    private_h2="Private by design.",
-    private_p="No account, no sign-up. Your levels stay on your phone. We have no servers that store your data, no analytics and no ads.",
     private_link="Read the privacy policy",
-    plus_h2="Plus: pay once, use forever.",
-    plus_p="Less than a coffee, just once. Similar apps charge every month.",
-    plus_items=["A different message style for each person", "More message themes: weather, animals or your own emojis", "More ready-made phrases and request kits", "Edit the text before sending", "Choose how it arrives: in the image, image + text or text only, without the app mark", "One-time purchase, no subscription"],
     # support
     sup_title="Support", sup_desc="Help with Beware of Me, and how to reach us.",
     sup_lead="Something not working, or an idea for the app? Write to us. A real person reads every message.",
@@ -113,20 +102,9 @@ T["pt-br"] = dict(
     soon="Já disponível para Android. Em breve para iPhone.",
     hero_alt="O app Beware of Me: Como está sua energia hoje? Fraca, preciso de ajuda.",
     levels_h2="Como está sua energia hoje?",
-    levels_p="Escolha um nível, acrescente um motivo ou um pedido se quiser, e envie. Um toque. Nada de textão.",
-    levels=[("Carregada", "Pode vir", 100, "#5FB083"), ("Pela metade", "Pega leve comigo", 55, "#E9C95A"),
-            ("Fraca", "Uma ajudinha, por favor", 30, "#F0A85A"), ("Zerada", "Chegue com petiscos", 10, "#E0796B")],
-    shots_h2="Do seu jeito.",
+    levels_p="Ninguém está 100% todo dia. Escolha seu nível e seu tema, acrescente um motivo ou um pedido se quiser, e envie.", theme_label="Tema da mensagem",
     shots_alt=["Acrescente um motivo ou um pedido", "Envie por qualquer app", "Pronto para TPM, menstruação e perimenopausa", "Estilos de mensagem: carinhoso, direto ou bem-humorado"],
-    cards=[("Qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou seus stories. Só você precisa do Beware of Me. Quem recebe a mensagem não precisa instalar nada."),
-           ("Seu estilo", "Cinco estilos de mensagem: carinhoso, direto, bem-humorado, poucas palavras ou poético. A mesma notícia, no tom que combina com você."),
-           ("Seu idioma. E o deles.", "Português (Brasil), Português (Portugal), English e Deutsch. As mensagens podem sair no idioma de quem recebe.")],
-    private_h2="Privado de verdade.",
-    private_p="Sem conta, sem cadastro. Seus níveis ficam no seu celular. Não temos servidores que guardam seus dados, nem estatísticas, nem anúncios.",
     private_link="Leia a política de privacidade",
-    plus_h2="Plus: pague uma vez, use para sempre.",
-    plus_p="Menos que um café, uma vez só. Apps parecidos cobram todo mês.",
-    plus_items=["Um estilo de mensagem diferente para cada pessoa", "Mais temas de mensagem: clima, bichos ou seus próprios emojis", "Mais frases prontas e kits de pedidos", "Edite o texto antes de enviar", "Escolha como a mensagem chega: na imagem, imagem + texto ou só texto, sem a marca do app", "Compra única, sem assinatura"],
     sup_title="Suporte", sup_desc="Ajuda com o Beware of Me e como falar com a gente.",
     sup_lead="Algo não funciona, ou tem uma ideia para o app? Escreva pra gente. Uma pessoa de verdade lê cada mensagem.",
     sup_contact="Mande um e-mail",
@@ -185,20 +163,9 @@ T["pt-pt"] = dict(
     soon="Já disponível para Android. Brevemente para iPhone.",
     hero_alt="A app Beware of Me: Como está a sua energia hoje? Em baixo, preciso de ajuda.",
     levels_h2="Como está a sua energia hoje?",
-    levels_p="Escolha um nível, junte um motivo ou um pedido se quiser, e envie. Um toque. Sem textos longos.",
-    levels=[("Carregada", "Venha o que vier", 100, "#5FB083"), ("A meio gás", "Com calma, por favor", 55, "#E9C95A"),
-            ("Em baixo", "Uma ajudinha, por favor", 30, "#F0A85A"), ("Sem bateria", "Aproximar com snacks", 10, "#E0796B")],
-    shots_h2="À sua maneira.",
+    levels_p="Ninguém está a 100% todos os dias. Escolha o seu nível e o seu tema, junte um motivo ou um pedido se quiser, e envie.", theme_label="Tema da mensagem",
     shots_alt=["Junte um motivo ou um pedido", "Envie por qualquer app", "Pronta para TPM, menstruação e perimenopausa", "Estilos de mensagem: carinhoso, direto ou bem-humorado"],
-    cards=[("Qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou as suas stories. Só quem envia precisa do Beware of Me. Quem recebe a mensagem não tem de instalar nada."),
-           ("O seu estilo", "Cinco estilos de mensagem: carinhoso, direto, bem-humorado, poucas palavras ou poético. A mesma notícia, no tom que combina consigo."),
-           ("A sua língua. E a deles.", "Português (Portugal), Português (Brasil), English e Deutsch. As mensagens podem seguir na língua de quem as recebe.")],
-    private_h2="Privado de raiz.",
-    private_p="Sem conta, sem registo. Os seus níveis ficam no seu telemóvel. Não temos servidores que guardem os seus dados, nem estatísticas, nem anúncios.",
     private_link="Ler a política de privacidade",
-    plus_h2="Plus: pague uma vez, use para sempre.",
-    plus_p="Menos do que um café, uma só vez. Apps semelhantes cobram todos os meses.",
-    plus_items=["Um estilo de mensagem diferente para cada pessoa", "Mais temas de mensagem: tempo, animais ou os seus próprios emojis", "Mais frases prontas e kits de pedidos", "Edite o texto antes de enviar", "Escolha como a mensagem chega: na imagem, imagem + texto ou só texto, sem a marca da app", "Compra única, sem subscrição"],
     sup_title="Apoio", sup_desc="Ajuda com o Beware of Me e como nos contactar.",
     sup_lead="Algo não funciona, ou tem uma ideia para a app? Escreva-nos. Uma pessoa a sério lê cada mensagem.",
     sup_contact="Enviar e-mail",
@@ -257,20 +224,9 @@ T["de"] = dict(
     soon="Jetzt für Android. Bald auch fürs iPhone.",
     hero_alt="Die App Beware of Me: Wie viel Energie hast du heute? Schwach, ich brauche Hilfe.",
     levels_h2="Wie viel Energie hast du heute?",
-    levels_p="Wähle ein Level, füge einen Grund oder eine kleine Bitte hinzu, wenn du magst, und schick es los. Ein Tipp. Keine langen Texte.",
-    levels=[("Voll aufgeladen", "Nur her damit", 100, "#5FB083"), ("Halb voll", "Bitte sanft mit mir", 55, "#E9C95A"),
-            ("Schwach", "Ein bisschen Hilfe, bitte", 30, "#F0A85A"), ("Leer", "Nur mit Snacks nähern", 10, "#E0796B")],
-    shots_h2="In deinem Ton.",
+    levels_p="Niemand läuft jeden Tag auf 100 %. Wähle dein Level und dein Thema, füge einen Grund oder eine kleine Bitte hinzu, wenn du magst, und schick es los.", theme_label="Thema der Nachricht",
     shots_alt=["Füge einen Grund oder eine Bitte hinzu", "Schick es über jede App", "Bereit für PMS, Periode und Perimenopause", "Nachrichten-Stile: liebevoll, direkt oder mit Humor"],
-    cards=[("Jede App", "WhatsApp, Telegram, Signal, SMS, E-Mail oder deine Story. Nur du brauchst Beware of Me. Wer deine Nachricht bekommt, muss nichts installieren."),
-           ("Dein Stil", "Fünf Nachrichten-Stile: liebevoll, direkt, mit Humor, kurz und knapp oder poetisch. Dieselbe Nachricht, in dem Ton, der zu dir passt."),
-           ("Deine Sprache. Und ihre.", "Deutsch, English, Português (Brasil) und Português (Portugal). Nachrichten können in der Sprache deiner Leute rausgehen.")],
-    private_h2="Privat von Anfang an.",
-    private_p="Kein Konto, keine Anmeldung. Deine Level bleiben auf deinem Handy. Wir haben keine Server, die deine Daten speichern, keine Statistik und keine Werbung.",
     private_link="Zur Datenschutzerklärung",
-    plus_h2="Plus: einmal zahlen, für immer nutzen.",
-    plus_p="Weniger als ein Kaffee, nur ein Mal. Ähnliche Apps kosten jeden Monat.",
-    plus_items=["Ein eigener Nachrichten-Stil für jede Person", "Mehr Themen: Wetter, Tiere oder deine eigenen Emojis", "Mehr fertige Sätze und Bitten-Kits", "Text vor dem Senden bearbeiten", "Wähle, wie sie ankommt: im Bild, Bild + Text oder nur Text, ohne App-Hinweis", "Einmalkauf, kein Abo"],
     sup_title="Hilfe", sup_desc="Hilfe zu Beware of Me und wie du uns erreichst.",
     sup_lead="Etwas funktioniert nicht, oder du hast eine Idee für die App? Schreib uns. Jede Nachricht liest ein echter Mensch.",
     sup_contact="Schreib uns",
@@ -310,8 +266,7 @@ T["de"] = dict(
 # ---- Redesign additions (landing page) ----
 X = {
  "en": dict(
-   today="Today", pick="Tap a level", sent_via="Sent with WhatsApp · only you need Beware of Me",
-   msgs=["⚡ Fully charged today. Bring on the plans!", "🔋 Half way today. Go easy on me, please.", "🪫 Running low today. A quiet evening would help.", "🪫 Running on empty. Approach with snacks."],
+   today="Today", pick="Tap a level", sent_via="Sent with your preferred messaging app · only you need Beware of Me",
    steps_h2="One tap. No long texts.", steps=["Pick your level", "Add a reason or a request", "Send it with any app"],
    styles_h2="Same news. Your tone.", styles_p="Five message styles. With Plus, a different one for each person.", sample="Sample messages",
    styles=[("Caring", "💛 My battery's low today. A quiet evening would mean a lot."), ("Direct", "Low energy today. I need a quiet evening."), ("Playful", "🍫 Battery at 20%. Approach with snacks."), ("Few words", "Low. Quiet evening, please."), ("Poetic", "Running on a dim light today. Some quiet would help me glow again.")],
@@ -319,8 +274,7 @@ X = {
    langs_h2="Your language. Theirs too.", langs_p="Use the app in one language and send messages in another. Each person can get them in their own language: English for one, German or Portuguese for another.",
  ),
  "pt-br": dict(
-   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · só você precisa do Beware of Me",
-   msgs=["⚡ Carregada hoje. Pode mandar os planos!", "🔋 Pela metade hoje. Pega leve comigo, por favor.", "🪫 Fraca hoje. Uma noite tranquila ajudaria.", "🪫 Zerada. Chegue com petiscos."],
+   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo seu app de mensagens preferido · só você precisa do Beware of Me",
    steps_h2="Um toque. Nada de textão.", steps=["Escolha seu nível", "Acrescente um motivo ou um pedido", "Envie por qualquer app"],
    styles_h2="A mesma notícia. No seu tom.", styles_p="Cinco estilos de mensagem. Com o Plus, um diferente para cada pessoa.", sample="Mensagens de exemplo",
    styles=[("Carinhoso", "💛 Minha bateria está fraca hoje. Uma noite tranquila faria toda a diferença."), ("Direto", "Pouca energia hoje. Preciso de uma noite tranquila."), ("Bem-humorado", "🍫 Bateria em 20%. Chegue com petiscos."), ("Poucas palavras", "Fraca. Noite tranquila, por favor."), ("Poético", "Hoje brilho com luz baixa. Um pouco de silêncio me ajuda a acender de novo.")],
@@ -328,8 +282,7 @@ X = {
    langs_h2="Seu idioma. E o deles.", langs_p="Use o app num idioma e envie as mensagens em outro. Cada pessoa pode receber no seu próprio idioma: inglês para uma, alemão ou português para outra.",
  ),
  "pt-pt": dict(
-   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · quem recebe não precisa do Beware of Me",
-   msgs=["⚡ Carregada hoje. Venham os planos!", "🔋 A meio gás hoje. Com calma comigo, por favor.", "🪫 Em baixo hoje. Uma noite calma ajudava.", "🪫 Sem bateria. Aproximar com snacks."],
+   today="Hoje", pick="Toque num nível", sent_via="Enviado pela sua app de mensagens preferida · quem recebe não precisa do Beware of Me",
    steps_h2="Um toque. Sem textos longos.", steps=["Escolha o seu nível", "Junte um motivo ou um pedido", "Envie por qualquer app"],
    styles_h2="A mesma notícia. No seu tom.", styles_p="Cinco estilos de mensagem. Com o Plus, um diferente para cada pessoa.", sample="Mensagens de exemplo",
    styles=[("Carinhoso", "💛 A minha bateria está em baixo hoje. Uma noite calma fazia toda a diferença."), ("Direto", "Pouca energia hoje. Preciso de uma noite calma."), ("Bem-humorado", "🍫 Bateria a 20%. Aproximar com snacks."), ("Poucas palavras", "Em baixo. Noite calma, por favor."), ("Poético", "Hoje brilho com luz fraca. Um pouco de sossego ajuda-me a acender outra vez.")],
@@ -337,8 +290,7 @@ X = {
    langs_h2="A sua língua. E a deles.", langs_p="Use a app numa língua e envie as mensagens noutra. Cada pessoa pode receber na sua própria língua: inglês para uma, alemão ou português para outra.",
  ),
  "de": dict(
-   today="Heute", pick="Tippe auf ein Level", sent_via="Per WhatsApp gesendet · nur du brauchst Beware of Me",
-   msgs=["⚡ Heute voll aufgeladen. Her mit den Plänen!", "🔋 Heute halb voll. Bitte sanft mit mir.", "🪫 Heute schwach. Ein ruhiger Abend wäre schön.", "🪫 Akku leer. Nur mit Snacks nähern."],
+   today="Heute", pick="Tippe auf ein Level", sent_via="Mit deinem Lieblings-Messenger gesendet · nur du brauchst Beware of Me",
    steps_h2="Ein Tipp. Keine langen Texte.", steps=["Wähle dein Level", "Füge einen Grund oder eine Bitte hinzu", "Schick es über jede App"],
    styles_h2="Dieselbe Nachricht. Dein Ton.", styles_p="Fünf Nachrichten-Stile. Mit Plus für jede Person ein eigener.", sample="Beispielnachrichten",
    styles=[("Liebevoll", "💛 Mein Akku ist heute schwach. Ein ruhiger Abend würde mir viel bedeuten."), ("Direkt", "Wenig Energie heute. Ich brauche einen ruhigen Abend."), ("Mit Humor", "🍫 Akku bei 20 %. Nur mit Snacks nähern."), ("Kurz und knapp", "Schwach. Ruhiger Abend, bitte."), ("Poetisch", "Heute leuchte ich nur gedimmt. Ein wenig Ruhe, und ich strahle wieder.")],
@@ -349,11 +301,237 @@ X = {
 for _c in X: T[_c].update(X[_c])
 
 # Green keyword per heading (store screenshot style)
+# ---- Home page: problem, privacy, features, Plus and difference ----
+# Comparisons with other apps say "many", never "all" or a name. Checked on their own sites and store pages on 2027-01-01.
+# plus_msgs and LV are word for word what the app says. assets/img/screen-empty-*.webp is its real main screen.
+N = {
+ "en": dict(
+   hero_private="No account. Your levels stay on your phone.",
+   prob_tag="Made by a woman, for women", prob_h2="Some days are hard to put into words.", prob_kw="hard to put into words.",
+   prob_p="You know those days. Even explaining how you feel takes energy you don't have.",
+   prob_a="Without a warning",
+   prob_a_p="We've all typed it, because it's quicker than explaining. But then the people at home can only guess what would help you.",
+   prob_b="With Beware of Me", prob_b_p="You tap your level and say what would help you. They get it as a message, and you don't have to explain.",
+   prob_alt="The app's main screen with the battery on Empty",
+   private_h2="What you feel is yours alone.", private_p="Your levels, your reasons and your cycle are saved only on your phone. The app has no server behind it, so not even we can see them.", private_points=[
+     ("No account", "One less password to remember. Open the app and start. If you buy Plus, you pay with your Google account."),
+     ("We never see your messages", "They go out through the app you pick. We don't know what you wrote, or to whom. That's between you and them."),
+     ("No ads, no tracking", "Not in the free version either, because they also take away our energy."),
+     ("Erase it any time", "Changed your mind? Export or delete everything in Settings. You don't have to ask anyone.")],
+   feat_h2="Say it your way.", feat_kw="your way.", feats=[
+     ("chat", "Send it with any app", "WhatsApp, Telegram, Signal, SMS, email or your Stories. You send it where you already talk."),
+     ("tone", "Five message styles", "Caring, direct, playful, few words or poetic. You choose how you sound, even on a day when words are hard."),
+     ("globe", "Your language, and theirs", "English, Português (Brasil), Português (Portugal) and Deutsch. Each person can get your message in their own."),
+     ("list", "A reason and a request", "Bad sleep, stress, pain, hot flushes or a head full of to-dos. Then say what would help you, like a dinner you don't have to cook."),
+     ("moon", "For every stage", "PMS and period, perimenopause or menopause. You can track your cycle too, or leave that off. You decide."),
+     ("calendar", "Your days at a glance", "See how your week really went, with your past levels and a short summary. Today's events can come from your phone's calendar.")],
+   plus_h2="Pay once, use forever.", plus_kw="Pay once,",
+   plus_coffee="Less than a coffee. And it lasts a lot longer.",
+   plus_p="The free app has all you need to give fair warning. Plus gives you more people, more styles and more choice. And there's no subscription to remember to cancel.",
+   plus_ex1="Everyone gets their own message", plus_ex1_p="Your partner and your kids don't need the same words. Choose a style for each person once, and the app writes the message to match.", plus_msgs=[("Your partner", "🟠 Battery low today. Urgently looking for a charger."), ("The kids", "🟠 Mom's tired. Can you help tidy up and keep the noise down?")],
+   plus_ex2="Show your energy in different ways", plus_ex2_p="Some days you're a turtle. Choose your look once in the app, and every message uses it from then on.", plus_own="Your own theme: you pick the emoji for each level",
+   lv=["Full", "Half", "Low", "Empty"], plus_free="Free", plus_rows=[
+     ("Favorite people", "1", "As many as you like"),
+     ("Message style", "One for everyone", "One for each person"),
+     ("Themes", "Battery and faces", "Weather, animals and your own theme too"),
+     ("Ready-made phrases", "A starter set", "All of them"),
+     ("Request kits", "1 ready-made and 1 of your own", "All of them, and as many of your own as you like"),
+     ("Editing the text", "–", "Any message, before you send it"),
+     ("How it arrives", "In the picture, with a small app mark", "Picture, picture and text, or text only. No app mark"),
+     ("History", "The last 7 days", "All of it, with filters")],
+   offer_h2="Buy Plus now, get every future Plus feature too.", offer_kw="every future Plus feature", offer_how="Free to download. You buy Plus in the app. Google Play handles the payment and shows the price in your currency.", cta="It's free. No account needed.", cta_soon="Coming soon to iPhone.",
+   plus_offer="Launch offer, for a limited time", plus_offer_p="Buy Plus during the launch offer and every Plus feature we add later is yours at no extra cost.",
+   diff_h2="What makes it different.", diff_kw="different.", diff_them="Many similar apps", diff_rows=[
+     ("Who needs the app", "Both of you. You each install it and link up.", "Only you. The people you write to don't have to install it."),
+     ("What they see", "What you track, in a shared view.", "The message you chose. Nothing goes out until you send it."),
+     ("What it costs", "A monthly or yearly subscription.", "Free to use. Plus is one payment: {price} if you buy it now, €4.99 if you buy it later.")],
+   diff_note="Based on the websites and store pages of similar apps, January 2027."),
+ "pt-br": dict(
+   hero_private="Sem conta. Seus níveis ficam no seu celular.",
+   prob_tag="Feito por uma mulher, para mulheres", prob_h2="Tem dia difícil de pôr em palavras.", prob_kw="difícil de pôr em palavras.",
+   prob_p="Você conhece esses dias. Até explicar como você está gasta uma energia que você não tem.",
+   prob_a="Sem aviso",
+   prob_a_p="Todas nós já respondemos isso, porque é mais rápido que explicar. Só que aí a família precisa adivinhar o que ajudaria você.",
+   prob_b="Com o Beware of Me", prob_b_p="Você toca no seu nível e diz o que ajudaria. Quem você ama recebe numa mensagem, e você não precisa explicar.",
+   prob_alt="A tela principal do app com a bateria zerada",
+   private_h2="O que você sente é só seu.", private_p="Seus níveis, seus motivos e seu ciclo ficam guardados só no seu celular. O app não tem servidor por trás, então nem a gente consegue ver.", private_points=[
+     ("Sem conta", "Uma senha a menos para lembrar. É abrir o app e começar. Se comprar o Plus, você paga pela sua conta Google."),
+     ("Não vemos suas mensagens", "Elas saem pelo app que você escolher. Não sabemos o que você escreveu, nem para quem. Isso fica entre vocês."),
+     ("Sem anúncios, sem rastreio", "Nem na versão grátis, porque eles também tiram a nossa energia."),
+     ("Apague quando quiser", "Mudou de ideia? Exporte ou apague tudo nos Ajustes, sem pedir para ninguém.")],
+   feat_h2="Do seu jeito.", feat_kw="seu jeito.", feats=[
+     ("chat", "Envie por qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou seus stories. Você envia por onde vocês já conversam."),
+     ("tone", "Cinco estilos de mensagem", "Carinhoso, direto, bem-humorado, poucas palavras ou poético. Você escolhe o tom, até no dia em que faltam palavras."),
+     ("globe", "Seu idioma, e o deles", "Português (Brasil), Português (Portugal), English e Deutsch. Cada pessoa pode receber sua mensagem no idioma dela."),
+     ("list", "Um motivo e um pedido", "Noite mal dormida, estresse, dor, calor ou cabeça cheia. Depois, diga o que ajudaria você, como um jantar que você não precise fazer."),
+     ("moon", "Para cada fase", "TPM e menstruação, perimenopausa ou menopausa. Dá para acompanhar o ciclo também, ou deixar isso desligado. Você decide."),
+     ("calendar", "Seus dias num olhar", "Veja como foi sua semana de verdade, com seus níveis passados e um resumo curto. Os compromissos de hoje podem vir do calendário do celular.")],
+   plus_h2="Pague uma vez, use para sempre.", plus_kw="Pague uma vez,",
+   plus_coffee="Menos que um café. E dura muito mais.",
+   plus_p="O app grátis já dá conta do aviso. O Plus traz mais pessoas, mais estilos e mais escolha para você. E sem assinatura para lembrar de cancelar.",
+   plus_ex1="Cada pessoa recebe a sua mensagem", plus_ex1_p="Seu parceiro ou parceira e as crianças não precisam das mesmas palavras. Escolha uma vez o estilo de cada pessoa, e o app escreve a mensagem de acordo.", plus_msgs=[("Seu parceiro ou parceira", "🟠 Bateria fraca hoje. Procurando uma tomada urgente."), ("As crianças", "🟠 A mãe tá cansada. Ajuda a arrumar e fazer menos barulho?")],
+   plus_ex2="Mostre sua energia de outros jeitos", plus_ex2_p="Tem dia que você é tartaruga. Escolha seu tema uma vez no app, e toda mensagem já sai assim.", plus_own="Seu próprio tema: você escolhe o emoji de cada nível",
+   lv=["Carre&shy;gada", "Pela metade", "Fraca", "Zerada"], plus_free="Grátis", plus_rows=[
+     ("Pessoas favoritas", "1", "Quantas você quiser"),
+     ("Estilo da mensagem", "Um para todo mundo", "Um para cada pessoa"),
+     ("Temas", "Bateria e carinhas", "Também clima, bichos e seu próprio tema"),
+     ("Frases prontas", "Uma seleção para começar", "Todas"),
+     ("Kits de pedidos", "1 pronto e 1 seu", "Todos, e quantos seus você quiser"),
+     ("Editar o texto", "–", "Qualquer mensagem, antes de enviar"),
+     ("Como chega", "Na imagem, com uma pequena marca do app", "Imagem, imagem e texto ou só texto. Sem a marca do app"),
+     ("Histórico", "Os últimos 7 dias", "Completo, com filtros")],
+   offer_h2="Compre o Plus agora e leve tudo o que vier depois.", offer_kw="tudo o que vier depois.", offer_how="Baixar é grátis. O Plus você compra no app, e o pagamento é feito pelo Google Play.", cta="É grátis. E sem criar conta.", cta_soon="Em breve para iPhone.",
+   plus_offer="Oferta de lançamento por tempo limitado", plus_offer_p="Compre o Plus durante a oferta de lançamento e todos os recursos que entrarem no Plus depois são seus, sem pagar nada a mais.",
+   diff_h2="O que ele tem de diferente.", diff_kw="diferente.", diff_them="Muitos apps parecidos", diff_rows=[
+     ("Quem precisa do app", "Os dois. Cada um instala e vocês se conectam.", "Só você. Quem recebe a mensagem não precisa instalar nada."),
+     ("O que a pessoa vê", "O que você registra, numa tela compartilhada.", "A mensagem que você escolheu. Nada sai sem você enviar."),
+     ("Quanto custa", "Uma assinatura por mês ou por ano.", "Grátis para usar. O Plus é um pagamento só: {price} se comprar agora, R$\u00a014,90 se comprar depois.")],
+   diff_note="Com base nos sites e nas páginas de loja de apps parecidos, janeiro de 2027."),
+ "pt-pt": dict(
+   hero_private="Sem conta. Os seus níveis ficam no seu telemóvel.",
+   prob_tag="Feito por uma mulher, para mulheres", prob_h2="Há dias difíceis de pôr em palavras.", prob_kw="difíceis de pôr em palavras.",
+   prob_p="Conhece esses dias. Até explicar como se sente gasta uma energia que não tem.",
+   prob_a="Sem aviso",
+   prob_a_p="Todas nós já respondemos isto, porque é mais rápido do que explicar. Mas assim a família tem de adivinhar o que a ajudava.",
+   prob_b="Com o Beware of Me", prob_b_p="Toca no seu nível e diz o que ajudava. As suas pessoas recebem numa mensagem, e não tem de explicar nada.",
+   prob_alt="O ecrã principal da app com a bateria descarregada",
+   private_h2="O que sente é só seu.", private_p="Os seus níveis, os seus motivos e o seu ciclo ficam guardados só no seu telemóvel. A app não tem nenhum servidor por trás, por isso nem nós conseguimos ver.", private_points=[
+     ("Sem conta", "Menos uma palavra-passe para decorar. É abrir a app e começar. Se comprar o Plus, paga com a sua conta Google."),
+     ("Não vemos as suas mensagens", "Seguem pela app que escolher. Não sabemos o que escreveu, nem a quem. Isso fica entre vocês."),
+     ("Sem anúncios, sem rastreio", "Nem na versão gratuita, porque também nos tiram energia."),
+     ("Apague quando quiser", "Mudou de ideias? Exporte ou apague tudo nas Definições, sem pedir a ninguém.")],
+   feat_h2="À sua maneira.", feat_kw="sua maneira.", feats=[
+     ("chat", "Envie por qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou as suas stories. Envia por onde já conversam."),
+     ("tone", "Cinco estilos de mensagem", "Carinhoso, direto, bem-humorado, poucas palavras ou poético. O tom é escolha sua, até no dia em que faltam as palavras."),
+     ("globe", "A sua língua, e a deles", "Português (Portugal), Português (Brasil), English e Deutsch. Cada pessoa pode receber a sua mensagem na língua dela."),
+     ("list", "Um motivo e um pedido", "Noite mal dormida, stress, dor, calor ou cabeça cheia. Depois, diga o que a ajudava, como um jantar que não tenha de fazer."),
+     ("moon", "Para cada fase", "TPM e menstruação, perimenopausa ou menopausa. Também pode acompanhar o ciclo, ou deixar isso desligado. A escolha é sua."),
+     ("calendar", "Os seus dias num relance", "Veja como foi mesmo a sua semana, com os níveis passados e um resumo curto. Os compromissos de hoje podem vir do calendário do telemóvel.")],
+   plus_h2="Pague uma vez, use para sempre.", plus_kw="Pague uma vez,",
+   plus_coffee="Menos do que um café. E dura muito mais.",
+   plus_p="A app gratuita chega bem para dar o aviso. O Plus traz-lhe mais pessoas, mais estilos e mais escolha. E sem subscrição para se lembrar de cancelar.",
+   plus_ex1="Cada pessoa recebe a sua mensagem", plus_ex1_p="O seu parceiro ou parceira e as crianças não precisam das mesmas palavras. Escolha uma vez o estilo de cada pessoa, e a app escreve a mensagem a condizer.", plus_msgs=[("O seu parceiro ou parceira", "🟠 Bateria fraca hoje. À procura de uma tomada urgente."), ("Os miúdos", "🟠 A mãe está cansada. Ajudam a arrumar e a fazer menos barulho?")],
+   plus_ex2="Mostre a sua energia de outras formas", plus_ex2_p="Há dias em que é uma tartaruga. Escolha o seu tema uma vez na app, e todas as mensagens seguem assim.", plus_own="O seu próprio tema: escolhe o emoji de cada nível",
+   lv=["Carre&shy;gada", "Pela metade", "Fraca", "Des&shy;carre&shy;gada"], plus_free="Grátis", plus_rows=[
+     ("Pessoas favoritas", "1", "Quantas quiser"),
+     ("Estilo da mensagem", "Um para toda a gente", "Um para cada pessoa"),
+     ("Temas", "Bateria e carinhas", "Também tempo, animais e o seu próprio tema"),
+     ("Frases prontas", "Uma seleção para começar", "Todas"),
+     ("Kits de pedidos", "1 pronto e 1 seu", "Todos, e quantos seus quiser"),
+     ("Editar o texto", "–", "Qualquer mensagem, antes de enviar"),
+     ("Como chega", "Na imagem, com uma pequena marca da app", "Imagem, imagem e texto ou só texto. Sem a marca da app"),
+     ("Histórico", "Os últimos 7 dias", "Completo, com filtros")],
+   offer_h2="Compre o Plus agora e fique com tudo o que vier depois.", offer_kw="tudo o que vier depois.", offer_how="A app é gratuita. O Plus compra-se na app, e o pagamento é feito pelo Google Play.", cta="É grátis. E sem criar conta.", cta_soon="Brevemente para iPhone.",
+   plus_offer="Oferta de lançamento por tempo limitado", plus_offer_p="Compre o Plus durante a oferta de lançamento e todas as funcionalidades acrescentadas ao Plus mais tarde ficam suas, sem pagar mais nada.",
+   diff_h2="O que tem de diferente.", diff_kw="diferente.", diff_them="Muitas apps semelhantes", diff_rows=[
+     ("Quem precisa da app", "Os dois. Cada um instala e ligam-se um ao outro.", "Só quem envia. Quem recebe a mensagem não tem de instalar nada."),
+     ("O que a pessoa vê", "O que regista, num ecrã partilhado.", "A mensagem que escolheu. Nada sai sem a enviar."),
+     ("Quanto custa", "Uma subscrição por mês ou por ano.", "Grátis para usar. O Plus é um só pagamento: {price} se comprar agora, 4,99\u00a0€ se comprar mais tarde.")],
+   diff_note="Com base nos sites e nas páginas de loja de apps semelhantes, janeiro de 2027."),
+ "de": dict(
+   hero_private="Kein Konto. Deine Level bleiben auf deinem Handy.",
+   prob_tag="Von einer Frau, für Frauen", prob_h2="Manche Tage lassen sich schwer in Worte fassen.", prob_kw="schwer in Worte fassen.",
+   prob_p="Du kennst diese Tage. Schon zu erklären, wie es dir geht, kostet Energie, die du nicht hast.",
+   prob_a="Ohne Vorwarnung",
+   prob_a_p="Das haben wir alle schon geschrieben, weil es schneller geht als Erklären. Aber dann können die anderen zu Hause nur raten, was dir helfen würde.",
+   prob_b="Mit Beware of Me", prob_b_p="Du tippst auf dein Level und sagst, was dir helfen würde. Deine Leute bekommen es als Nachricht, und du musst nichts erklären.",
+   prob_alt="Der Hauptbildschirm der App mit leerem Akku",
+   private_h2="Was du fühlst, gehört nur dir.", private_p="Deine Level, deine Gründe und dein Zyklus werden nur auf deinem Handy gespeichert. Hinter der App steht kein Server, also können nicht einmal wir sie sehen.", private_points=[
+     ("Kein Konto", "Ein Passwort weniger im Kopf. App öffnen und loslegen. Plus bezahlst du über dein Google-Konto."),
+     ("Wir sehen deine Nachrichten nie", "Sie gehen über die App raus, die du auswählst. Wir wissen nicht, was du schreibst oder wem. Das bleibt unter euch."),
+     ("Keine Werbung, kein Tracking", "Auch nicht in der kostenlosen Version, denn das kostet uns auch nur Energie."),
+     ("Jederzeit löschbar", "Anders überlegt? Exportiere oder lösche alles in den Einstellungen. Du musst niemanden fragen.")],
+   feat_h2="In deinem Ton.", feat_kw="deinem Ton.", feats=[
+     ("chat", "Schick es über jede App", "WhatsApp, Telegram, Signal, SMS, E-Mail oder deine Story. Du schickst es dort, wo ihr sowieso schreibt."),
+     ("tone", "Fünf Nachrichten-Stile", "Liebevoll, direkt, mit Humor, kurz und knapp oder poetisch. Du bestimmst den Ton, auch an Tagen, an denen dir die Worte fehlen."),
+     ("globe", "Deine Sprache, und ihre", "Deutsch, English, Português (Brasil) und Português (Portugal). Jede Person kann deine Nachricht in ihrer eigenen Sprache bekommen."),
+     ("list", "Ein Grund und eine Bitte", "Schlecht geschlafen, Stress, Schmerzen, Hitzewallungen oder Kopf voll. Dann sagst du, was dir helfen würde, zum Beispiel ein Abendessen, das du nicht kochen musst."),
+     ("moon", "Für jede Phase", "PMS und Periode, Perimenopause oder Menopause. Du kannst auch deinen Zyklus festhalten oder das auslassen. Du entscheidest."),
+     ("calendar", "Deine Tage auf einen Blick", "Sieh, wie deine Woche wirklich war, mit deinen früheren Leveln und einer kurzen Zusammenfassung. Die Termine von heute können aus deinem Handykalender kommen.")],
+   plus_h2="Einmal zahlen, für immer nutzen.", plus_kw="Einmal zahlen,",
+   plus_coffee="Weniger als ein Kaffee. Und hält viel länger.",
+   plus_p="Zum Vorwarnen reicht die kostenlose App. Plus bringt dir mehr Personen, mehr Stile und mehr Auswahl. Und kein Abo, an dessen Kündigung du denken musst.",
+   plus_ex1="Jede Person bekommt ihre eigene Nachricht", plus_ex1_p="Dein Partner oder deine Partnerin und die Kinder brauchen nicht dieselben Worte. Wähl einmal den Stil für jede Person, und die App schreibt die Nachricht passend dazu.", plus_msgs=[("Dein Partner oder deine Partnerin", "🟠 Akku heute schwach. Suche dringend eine Steckdose."), ("Die Kinder", "🟠 Mama ist müde. Helft ihr beim Aufräumen und seid etwas leiser?")],
+   plus_ex2="Zeig deine Energie auf verschiedene Arten", plus_ex2_p="An manchen Tagen bist du eine Schildkröte. Wähl dein Thema einmal in der App, und jede Nachricht nutzt es.", plus_own="Dein eigenes Thema: du wählst das Emoji für jedes Level",
+   lv=["Voll", "Halb", "Schwach", "Leer"], plus_free="Kostenlos", plus_rows=[
+     ("Lieblingspersonen", "1", "So viele du willst"),
+     ("Nachrichten-Stil", "Einer für alle", "Einer für jede Person"),
+     ("Themen", "Akku und Gesichter", "Auch Wetter, Tiere und dein eigenes Thema"),
+     ("Fertige Sätze", "Eine Auswahl zum Start", "Alle"),
+     ("Bitten-Kits", "1 fertiges und 1 eigenes", "Alle, und so viele eigene du willst"),
+     ("Text bearbeiten", "–", "Jede Nachricht, vor dem Senden"),
+     ("Wie sie ankommt", "Im Bild, mit kleinem App-Hinweis", "Bild, Bild und Text oder nur Text. Ohne App-Hinweis"),
+     ("Verlauf", "Die letzten 7 Tage", "Komplett, mit Filtern")],
+   offer_h2="Hol dir Plus jetzt und bekomm alle künftigen Plus-Funktionen dazu.", offer_kw="alle künftigen Plus-Funktionen", offer_how="Der Download ist kostenlos. Plus kaufst du in der App, bezahlt wird über Google Play.", cta="Kostenlos. Und ganz ohne Konto.", cta_soon="Bald auch für iPhone.",
+   plus_offer="Einführungsangebot, nur für kurze Zeit", plus_offer_p="Kauf Plus während des Einführungsangebots, und alle Plus-Funktionen, die später dazukommen, gehören dir ohne Aufpreis.",
+   diff_h2="Was hier anders ist.", diff_kw="anders", diff_them="Viele ähnliche Apps", diff_rows=[
+     ("Wer die App braucht", "Ihr beide. Jeder installiert sie, dann verbindet ihr euch.", "Nur du. Wer deine Nachricht bekommt, muss nichts installieren."),
+     ("Was die anderen sehen", "Was du einträgst, in einer gemeinsamen Ansicht.", "Die Nachricht, die du ausgesucht hast. Ohne dein Senden geht nichts raus."),
+     ("Was es kostet", "Ein Abo pro Monat oder Jahr.", "Kostenlos nutzbar. Plus zahlst du einmal: {price}, wenn du es jetzt kaufst, 4,99\u00a0€, wenn du es später kaufst.")],
+   diff_note="Nach den Websites und Store-Seiten ähnlicher Apps, Januar 2027."),
+}
+# Energy levels exactly as the app names them: name, small line, message.
+LV = {
+ "en": [('Full', 'Up for anything', "🟢 Battery full today. I'm good today, let's make the most of it."), ('Half', 'Working, no extras', "🟡 Battery half today. I'm OK, just no extras today."), ('Low', 'I need help', '🟠 Battery low today. Today I need a little help and care.'), ('Empty', 'Survival mode', '🔴 Battery empty today. Today I need cuddles and quiet.')],
+ "pt-br": [('Carregada', 'Bora fazer coisas', '🟢 Bateria carregada hoje. Tô bem hoje, bora aproveitar.'), ('Pela metade', 'Funciono, sem extras', '🟡 Bateria pela metade hoje. Tô ok, só sem extras hoje.'), ('Fraca', 'Preciso de ajuda', '🟠 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('Zerada', 'Modo sobrevivência', '🔴 Bateria zerada hoje. Hoje preciso de colo e silêncio.')],
+ "pt-pt": [('Carregada', 'Bora fazer coisas', '🟢 Bateria carregada hoje. Estou bem hoje, vamos aproveitar.'), ('Pela metade', 'Funciono, sem extras', '🟡 Bateria pela metade hoje. Estou bem, só sem extras hoje.'), ('Fraca', 'Preciso de ajuda', '🟠 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('Descarregada', 'Modo sobrevivência', '🔴 Bateria descarregada hoje. Hoje preciso de mimo e silêncio.')],
+ "de": [('Voll', 'Bereit für alles', "🟢 Akku heute voll. Mir geht's heute gut, lass uns das nutzen."), ('Halb', 'Ich funktioniere, ohne Extras', "🟡 Akku heute halb. Mir geht's okay, nur heute ohne Extras."), ('Schwach', 'Ich brauche Hilfe', '🟠 Akku heute schwach. Heute brauche ich ein bisschen Hilfe und Zuwendung.'), ('Leer', 'Überlebensmodus', '🔴 Akku heute leer. Heute brauche ich Kuscheln und Ruhe.')],
+}
+# Who the examples are for: a pet name, never a person's name.
+PET = {"en": "Honey", "pt-br": "Amor", "pt-pt": "Amor", "de": "Schatz"}
+# The question and answer on the phone in the first panel.
+CHAT = {'en': ('How are you today?', "I'm fine."), 'pt-br': ('Tudo bem com você hoje?', 'Tá tudo bem.'), 'pt-pt': ('Está tudo bem hoje?', 'Está tudo bem.'), 'de': ("Wie geht's dir heute?", 'Alles gut.')}
+# Full and Empty as worded on the download and 404 pages.
+SCENE = {
+ "en": {0: ('Fully charged', 'Bring it on'), 3: ('Running on empty', 'Approach with snacks')},
+ "pt-br": {0: ('Carregada', 'Pode vir'), 3: ('Zerada', 'Chegue com petiscos')},
+ "pt-pt": {0: ('Carregada', 'Venha o que vier'), 3: ('Sem bateria', 'Aproximar com snacks')},
+ "de": {0: ('Voll aufgeladen', 'Nur her damit'), 3: ('Leer', 'Nur mit Snacks nähern')},
+}
+# Message themes as in the app: name, free or Plus, then emoji and message for full, half, low, empty.
+THEMES = {
+ "en": [
+  ('Battery', True, [('🔋', "🟢 Battery full today. I'm good today, let's make the most of it."), ('🔋', "🟡 Battery half today. I'm OK, just no extras today."), ('\U0001faab', '🟠 Battery low today. Today I need a little help and care.'), ('\U0001faab', '🔴 Battery empty today. Today I need cuddles and quiet.')]),
+  ('Faces', True, [('😄', "😄 Battery full today. I'm good today, let's make the most of it."), ('🙂', "🙂 Battery half today. I'm OK, just no extras today."), ('😕', '😕 Battery low today. Today I need a little help and care.'), ('😫', '😫 Battery empty today. Today I need cuddles and quiet.')]),
+  ('Weather', False, [('☀️', "☀️ Battery full today. I'm good today, let's make the most of it."), ('⛅', "⛅ Battery half today. I'm OK, just no extras today."), ('🌧️', '🌧️ Battery low today. Today I need a little help and care.'), ('⛈️', '⛈️ Battery empty today. Today I need cuddles and quiet.')]),
+  ('Animals', False, [('🐆', "🐆 Battery full today. I'm good today, let's make the most of it."), ('🐈', "🐈 Battery half today. I'm OK, just no extras today."), ('🐢', '🐢 Battery low today. Today I need a little help and care.'), ('🦥', '🦥 Battery empty today. Today I need cuddles and quiet.')]),
+ ],
+ "pt-br": [
+  ('Bateria', True, [('🔋', '🟢 Bateria carregada hoje. Tô bem hoje, bora aproveitar.'), ('🔋', '🟡 Bateria pela metade hoje. Tô ok, só sem extras hoje.'), ('\U0001faab', '🟠 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('\U0001faab', '🔴 Bateria zerada hoje. Hoje preciso de colo e silêncio.')]),
+  ('Carinhas', True, [('😄', '😄 Bateria carregada hoje. Tô bem hoje, bora aproveitar.'), ('🙂', '🙂 Bateria pela metade hoje. Tô ok, só sem extras hoje.'), ('😕', '😕 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('😫', '😫 Bateria zerada hoje. Hoje preciso de colo e silêncio.')]),
+  ('Clima', False, [('☀️', '☀️ Bateria carregada hoje. Tô bem hoje, bora aproveitar.'), ('⛅', '⛅ Bateria pela metade hoje. Tô ok, só sem extras hoje.'), ('🌧️', '🌧️ Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('⛈️', '⛈️ Bateria zerada hoje. Hoje preciso de colo e silêncio.')]),
+  ('Bichos', False, [('🐆', '🐆 Bateria carregada hoje. Tô bem hoje, bora aproveitar.'), ('🐈', '🐈 Bateria pela metade hoje. Tô ok, só sem extras hoje.'), ('🐢', '🐢 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('🦥', '🦥 Bateria zerada hoje. Hoje preciso de colo e silêncio.')]),
+ ],
+ "pt-pt": [
+  ('Bateria', True, [('🔋', '🟢 Bateria carregada hoje. Estou bem hoje, vamos aproveitar.'), ('🔋', '🟡 Bateria pela metade hoje. Estou bem, só sem extras hoje.'), ('\U0001faab', '🟠 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('\U0001faab', '🔴 Bateria descarregada hoje. Hoje preciso de mimo e silêncio.')]),
+  ('Carinhas', True, [('😄', '😄 Bateria carregada hoje. Estou bem hoje, vamos aproveitar.'), ('🙂', '🙂 Bateria pela metade hoje. Estou bem, só sem extras hoje.'), ('😕', '😕 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('😫', '😫 Bateria descarregada hoje. Hoje preciso de mimo e silêncio.')]),
+  ('Tempo', False, [('☀️', '☀️ Bateria carregada hoje. Estou bem hoje, vamos aproveitar.'), ('⛅', '⛅ Bateria pela metade hoje. Estou bem, só sem extras hoje.'), ('🌧️', '🌧️ Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('⛈️', '⛈️ Bateria descarregada hoje. Hoje preciso de mimo e silêncio.')]),
+  ('Animais', False, [('🐆', '🐆 Bateria carregada hoje. Estou bem hoje, vamos aproveitar.'), ('🐈', '🐈 Bateria pela metade hoje. Estou bem, só sem extras hoje.'), ('🐢', '🐢 Bateria fraca hoje. Hoje preciso de um pouco de ajuda e carinho.'), ('🦥', '🦥 Bateria descarregada hoje. Hoje preciso de mimo e silêncio.')]),
+ ],
+ "de": [
+  ('Akku', True, [('🔋', "🟢 Akku heute voll. Mir geht's heute gut, lass uns das nutzen."), ('🔋', "🟡 Akku heute halb. Mir geht's okay, nur heute ohne Extras."), ('\U0001faab', '🟠 Akku heute schwach. Heute brauche ich ein bisschen Hilfe und Zuwendung.'), ('\U0001faab', '🔴 Akku heute leer. Heute brauche ich Kuscheln und Ruhe.')]),
+  ('Gesichter', True, [('😄', "😄 Akku heute voll. Mir geht's heute gut, lass uns das nutzen."), ('🙂', "🙂 Akku heute halb. Mir geht's okay, nur heute ohne Extras."), ('😕', '😕 Akku heute schwach. Heute brauche ich ein bisschen Hilfe und Zuwendung.'), ('😫', '😫 Akku heute leer. Heute brauche ich Kuscheln und Ruhe.')]),
+  ('Wetter', False, [('☀️', "☀️ Akku heute voll. Mir geht's heute gut, lass uns das nutzen."), ('⛅', "⛅ Akku heute halb. Mir geht's okay, nur heute ohne Extras."), ('🌧️', '🌧️ Akku heute schwach. Heute brauche ich ein bisschen Hilfe und Zuwendung.'), ('⛈️', '⛈️ Akku heute leer. Heute brauche ich Kuscheln und Ruhe.')]),
+  ('Tiere', False, [('🐆', "🐆 Akku heute voll. Mir geht's heute gut, lass uns das nutzen."), ('🐈', "🐈 Akku heute halb. Mir geht's okay, nur heute ohne Extras."), ('🐢', '🐢 Akku heute schwach. Heute brauche ich ein bisschen Hilfe und Zuwendung.'), ('🦥', '🦥 Akku heute leer. Heute brauche ich Kuscheln und Ruhe.')]),
+ ],
+}
+# Plus: her own theme, one emoji per level. The emojis are only an example; the app starts with empty fields.
+OWN = {"en": "Your own theme", "pt-br": "Seu próprio tema", "pt-pt": "O seu próprio tema", "de": "Dein eigenes Thema"}
+for _c, _n in OWN.items():
+    THEMES[_c].append((_n, False, [(e, e + m[m.index(" "):]) for e, (_, m) in zip(("🚀", "☕", "🧦", "🛌"), THEMES[_c][0][2])]))
+# Plus launch price as shown on Google Play (January 2027). Change it here when the price changes in the store.
+PRICE = {"en": ("€1.99", "Launch price, paid once. <span>€4.99 after the launch</span>"), "pt-br": ("R$ 7,99", "Preço de lançamento, uma vez só. <span>R$\u00a014,90 após o lançamento</span>"),
+         "pt-pt": ("1,99 €", "Preço de lançamento, uma só vez. <span>4,99\u00a0€ após o lançamento</span>"), "de": ("1,99 €", "Startpreis, einmalig. <span>4,99\u00a0€ nach dem Start</span>")}
+for _c, (_p, _n) in PRICE.items():
+    _p = _p.replace(" ", "\u00a0")
+    N[_c].update(price=_p, price_note=_n, diff_rows=[tuple(x.replace("{price}", _p) for x in row) for row in N[_c]["diff_rows"]])
+for _c in N: T[_c].update(N[_c])
+
 KW = {
- "en": dict(levels_h2="energy", steps_h2="One tap.", styles_h2="Your tone.", langs_h2="Theirs too.", priv_h2="on your phone.", plus_h2="pay once,"),
- "pt-br": dict(levels_h2="energia", steps_h2="Um toque.", styles_h2="No seu tom.", langs_h2="E o deles.", priv_h2="no seu celular.", plus_h2="pague uma vez,"),
- "pt-pt": dict(levels_h2="energia", steps_h2="Um toque.", styles_h2="No seu tom.", langs_h2="E a deles.", priv_h2="no seu telemóvel.", plus_h2="pague uma vez,"),
- "de": dict(levels_h2="Energie", steps_h2="Ein Tipp.", styles_h2="Dein Ton.", langs_h2="Und ihre.", priv_h2="auf deinem Handy.", plus_h2="einmal zahlen,"),
+ "en": dict(levels_h2="energy", steps_h2="One tap.", styles_h2="Your tone.", langs_h2="Theirs too.", priv_h2="on your phone."),
+ "pt-br": dict(levels_h2="energia", steps_h2="Um toque.", styles_h2="No seu tom.", langs_h2="E o deles.", priv_h2="no seu celular."),
+ "pt-pt": dict(levels_h2="energia", steps_h2="Um toque.", styles_h2="No seu tom.", langs_h2="E a deles.", priv_h2="no seu telemóvel."),
+ "de": dict(levels_h2="Energie", steps_h2="Ein Tipp.", styles_h2="Dein Ton.", langs_h2="Und ihre.", priv_h2="auf deinem Handy."),
 }
 
 # Animation at the top of the home page. Frames: real app screens (assets/img/demo-<language>-1..7.webp).

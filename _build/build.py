@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import hashlib, json, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
-from content import T, LANGS, SHORT, ADDRESS, EMAIL, UPDATED, KW, DEMO
+from content import T, LANGS, SHORT, ADDRESS, EMAIL, UPDATED, KW, DEMO, LV, CHAT, SCENE, THEMES, PET
 from privacy_texts import PR
 
 OUT = sys.argv[1]
@@ -150,20 +150,58 @@ def demo(code):
             f'<button type="button" class="pp" data-pause="{d["pause"]}" data-play="{d["play"]}" hidden></button></div>')
 
 
+ICONS = {
+    "lock": '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "user": '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6M4 4l16 16"/>',
+    "phone": '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    "chart": '<path d="M5 20v-6M12 20V8M19 20V4M3 3l18 18"/>',
+    "ad": '<path d="M4 10v4h3l8 4V6l-8 4zM18 10v4M3 3l18 18"/>',
+    "trash": '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
+    "chat": '<path d="M4 5h16v11H10l-4 4v-4H4z"/>',
+    "tone": '<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v.5M15 9v.5"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
+    "list": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/>',
+    "moon": '<path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
+    "calendar": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+}
+
+
+def icon(n):
+    return f'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg>'
+
+
 def home(code):
     t = T[code]
     kw = KW[code]
     def h(key):
         return t[key].replace(kw[key], f'<span class="green">{kw[key]}</span>', 1)
+    themes = THEMES[code]
     btns = "".join(
-        f'<button type="button" class="lvl" data-msg="{html.escape(t["msgs"][i])}" aria-pressed="{"true" if i == 2 else "false"}">'
-        f'<span class="bar"><span style="width:{w}%;background:{col}"></span></span><strong>{n}</strong><small>{s}</small></button>'
-        for i, (n, s, w, col) in enumerate(t["levels"]))
+        f'<button type="button" class="lvl" data-msgs="{html.escape(json.dumps([th[2][i][1] for th in themes], ensure_ascii=False))}" aria-pressed="{"true" if i == 2 else "false"}">'
+        f'<span class="look" aria-hidden="true"><span class="bat l{i}"><i></i><i></i><i></i><i></i></span>'
+        + "".join(f'<span class="face" hidden>{th[2][i][0]}</span>' for th in themes[1:]) +
+        f'</span><strong>{n}</strong><small>{s}</small></button>'
+        for i, (n, s, _) in enumerate(LV[code]))
+    # Shown by site.js; without it the page stays on the battery.
+    tabs = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"><span aria-hidden="true">{"🔋" if i == 0 else th[2][0][0]}</span> {th[0]}{"" if th[1] else "<em>Plus</em>"}</button>'
+                   for i, th in enumerate(themes))
+    ask, answer = CHAT[code]
+    cta = f'<div class="cta"><p>{t["cta"]}<small>{t["cta_soon"]}</small></p>{play_badge(code)}</div>'
     shots = "".join(
         f'<img src="{rel(f"/assets/img/shot-{code}-{n}.webp")}" alt="{html.escape(a)}" width="540" height="960" loading="lazy">'
         for n, a in zip((2, 3, 4, 7), t["shots_alt"]))
-    cards = "".join(f'<div class="card"><h3>{hd}</h3><p>{p}</p></div>' for hd, p in t["cards"])
-    plus = "".join(f"<li>{x}</li>" for x in t["plus_items"])
+    def nh(key):
+        kw2 = t[key + "_kw"]
+        assert kw2 in t[key + "_h2"], (code, key)
+        return t[key + "_h2"].replace(kw2, f'<span class="green">{kw2}</span>', 1)
+    points = "".join(f'<li>{icon(i)}<strong>{a}</strong><span>{b}</span></li>' for i, (a, b) in zip(("user", "chat", "ad", "trash"), t["private_points"]))
+    feats = "".join(f'<div class="card">{icon(i)}<h3>{a}</h3><p>{b}</p></div>' for i, a, b in t["feats"])
+    msgs = "".join(f'<figure><figcaption>{w}</figcaption><p class="bubble">{html.escape(m)}</p></figure>' for w, m in t["plus_msgs"])
+    sets = [(th[0], [x[0] for x in th[2]]) for th in themes[2:4]] + [(t["plus_own"], [x[0] for x in themes[4][2]])]
+    emo = "".join(f'<figure><figcaption>{w}</figcaption><p class="emo" aria-hidden="true">{"".join(f"<span>{x}</span>" for x in xs)}</p></figure>' for w, xs in sets)
+    emo += f'<p class="emo names">{"".join(f"<span>{n}</span>" for n in t["lv"])}</p>'
+    rows = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td class="us">{c}</td></tr>' for a, b, c in t["plus_rows"])
+    diff = "".join(f'<tr><th scope="row">{a}</th><td data-l="{t["diff_them"]}">{b}</td><td class="us" data-l="Beware of Me">{c}</td></tr>' for a, b, c in t["diff_rows"])
     body = f"""<section class="hero">
   <i class="tile" style="width:200px;height:200px;background:var(--mosaic-lime);right:-60px;top:20px;opacity:.5"></i>
   <i class="tile" style="width:120px;height:120px;background:var(--mosaic-butter);left:-40px;bottom:30px;opacity:.6"></i>
@@ -173,38 +211,71 @@ def home(code):
       <p class="lead">{t['hero_lead']}</p>
       {play_badge(code)}
       <p class="soon">{t['soon']}</p>
+      <p class="hero-private">{icon("lock")}{t['hero_private']}</p>
     </div>
     {demo(code)}
+  </div>
+</section>
+<section id="why">
+  <div class="wrap">
+    <p class="tag">{t['prob_tag']}</p>
+    <h2 class="big">{nh('prob')}</h2>
+    <p class="lead">{t['prob_p']}</p>
+    <div class="two">
+      <div class="panel before"><h3>{t['prob_a']}</h3><div class="ph"><div class="chat"><p class="who"><b>{PET[code][0]}</b>{PET[code]}</p><p class="in">{ask}</p><p class="out">{answer}</p></div></div><p>{t['prob_a_p']}</p></div>
+      <div class="panel after"><h3>{t['prob_b']}</h3><div class="ph"><img src="{rel(f"/assets/img/screen-empty-{code}.webp")}" alt="{html.escape(t['prob_alt'])}" width="624" height="820" loading="lazy"></div><p>{t['prob_b_p']}</p></div>
+    </div>
+    {cta}
+  </div>
+</section>
+<section class="private" id="private">
+  <div class="wrap">
+    <h2 class="big">{t['private_h2']}</h2>
+    <p class="lead">{t['private_p']}</p>
+    <ul class="points">{points}</ul>
+    <p class="more"><a href="{rel(url(code, 'privacy'))}">{t['private_link']}</a></p>
   </div>
 </section>
 <section class="band" id="how">
   <div class="wrap">
     <h2>{h('levels_h2')}</h2>
     <p>{t['levels_p']}</p>
+    <div class="looks" role="group" aria-label="{html.escape(t['theme_label'])}" hidden>{tabs}</div>
     <div class="levels">{btns}</div>
-    <div class="bubble"><p id="msg">{html.escape(t['msgs'][2])}</p><small>{t['sent_via']}</small></div>
+    <div class="bubble"><p id="msg" aria-live="polite">{html.escape(themes[0][2][2][1])}</p><small>{t['sent_via']}</small></div>
+    {cta}
   </div>
 </section>
-<section>
+<section id="features">
   <div class="wrap">
-    <h2>{t['shots_h2']}</h2>
-    <div class="cards">{cards}</div>
+    <h2 class="big">{nh('feat')}</h2>
+    <div class="cards">{feats}</div>
     <div class="shots">{shots}</div>
   </div>
 </section>
-<section class="private" id="private">
+<section class="plus" id="plus">
   <div class="wrap">
-    <h2>{t['private_h2']}</h2>
-    <p>{t['private_p']}</p>
-    <p><a href="{rel(url(code, 'privacy'))}">{t['private_link']}</a></p>
+    <p class="tag">Plus</p>
+    <h2 class="big">{nh('plus')}</h2>
+    <p class="coffee">{t['plus_coffee']}</p>
+    <p class="lead">{t['plus_p']}</p>
+    <div class="offer">
+      <div><p class="tag">{t['plus_offer']}</p><h3>{nh('offer')}</h3><p>{t['plus_offer_p']}</p></div>
+      <div class="buy"><p class="price"><b>{t['price']}</b> {t['price_note']}</p>{play_badge(code)}<p>{t['offer_how']}</p></div>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>{t['plus_ex1']}</h3><p>{t['plus_ex1_p']}</p>{msgs}</div>
+      <div class="panel"><h3>{t['plus_ex2']}</h3><p>{t['plus_ex2_p']}</p>{emo}</div>
+    </div>
+    <table class="compare"><thead><tr><td></td><th scope="col">{t['plus_free']}</th><th scope="col" class="us">Plus</th></tr></thead><tbody>{rows}</tbody></table>
   </div>
 </section>
-<section id="plus">
+<section id="different">
   <div class="wrap">
-    <div class="plus">
-      <div><h2>{h('plus_h2')}</h2><p style="margin:0">{t['plus_p']}</p></div>
-      <ul>{plus}</ul>
-    </div>
+    <h2 class="big">{nh('diff')}</h2>
+    <table class="compare diff"><thead><tr><td></td><th scope="col">{t['diff_them']}</th><th scope="col" class="us"><img class="logo" src="{rel('/assets/img/bewareofme-lockup-horizontal.svg')}" alt="Beware of Me"></th></tr></thead><tbody>{diff}</tbody></table>
+    <p class="note">{t['diff_note']}</p>
+    {cta}
   </div>
 </section>
 <script src="{rel('/assets/site.js')}?v={JS_V}" defer></script>
@@ -226,8 +297,9 @@ GET_JS = """<script>(function () {
 
 
 def scene(code, level, msg, reply=""):
-    """The app's battery with a message under it. level: 0 = full ... 3 = empty, as in T[code]["levels"]."""
-    name, sub, _, col = T[code]["levels"][level]
+    """The app's battery with a message under it. level: 0 = full ... 3 = empty, worded as in SCENE[code]."""
+    name, sub = SCENE[code][level]
+    col = ("#5FB083", "#E9C95A", "#F0A85A", "#E0796B")[level]
     cells = "".join(f'<rect class="cell" style="animation-delay:{.25 + i * .22:.2f}s" x="{45 + i * 194}" y="45" width="173" height="320" rx="70" fill="{col}"/>'
                     for i in range(4 - level))
     if level == 3:  # empty: a last sliver of charge

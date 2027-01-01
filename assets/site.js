@@ -1,10 +1,21 @@
-// Energy level picker on the home page. Without it the page shows "low".
-document.querySelectorAll('.lvl').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    document.querySelectorAll('.lvl').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-    document.getElementById('msg').textContent = btn.dataset.msg;
-  });
-});
+// Energy level and theme picker on the home page. Without it the page shows "low" with the battery.
+(function () {
+  var looks = document.querySelector('.looks');
+  if (!looks) return;
+  var levels = document.querySelectorAll('.lvl'), tabs = looks.querySelectorAll('button'), level = 2, theme = 0;
+  function press(list, n) { list.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); }); }
+  function draw() {
+    press(levels, level);
+    press(tabs, theme);
+    levels.forEach(function (b) {
+      Array.prototype.forEach.call(b.querySelector('.look').children, function (el, i) { el.hidden = i !== theme; });
+    });
+    document.getElementById('msg').textContent = JSON.parse(levels[level].dataset.msgs)[theme];
+  }
+  levels.forEach(function (b, i) { b.addEventListener('click', function () { level = i; draw(); }); });
+  tabs.forEach(function (b, i) { b.addEventListener('click', function () { theme = i; draw(); }); });
+  looks.hidden = false;
+})();
 
 // Animation at the top of the home page: real app screens, then the picture the other person gets. Runs only while it is visible.
 (function () {
