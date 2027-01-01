@@ -17,6 +17,7 @@ def url(code, page):
 
 
 # Changes whenever the stylesheet does, so browsers never mix a new page with an old stylesheet.
+JS_V = hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "site.js"), "rb").read()).hexdigest()[:8]
 CSS_V = hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 CUR = [""]  # directory of the page being written, e.g. "pt-br/privacy/"
@@ -73,11 +74,15 @@ def header(code, page):
     for c, _, h, label, _ in LANGS:
         cur = ' aria-current="true"' if c == code else ""
         items.append(f'<li><a href="{rel(url(c, page))}" hreflang="{h}" lang="{h}" title="{label}"{cur}>{SHORT[c]}</a></li>')
+    home_url = rel(url(code, "home"))
+    get_btn = "" if page == "get" else f'<a class="btn" href="{rel(url(code, "get"))}">{t["menu_get"]}</a>'
     return f"""<a class="skip" href="#main">{t['skip']}</a>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="{rel(url(code, 'home'))}"><img src="{rel("/assets/img/bewareofme-lockup-horizontal.svg")}" alt="Beware of Me" width="492" height="96"></a>
-    <nav aria-label="{t['lang_label']}"><ul class="langs">{''.join(items)}</ul></nav>
+    <nav class="menu" aria-label="{t['menu_label']}"><a href="{home_url}#how">{t['menu_how']}</a><a href="{home_url}#private">{t['menu_private']}</a><a href="{home_url}#plus">Plus</a></nav>
+    <nav class="lang-nav" aria-label="{t['lang_label']}"><ul class="langs">{''.join(items)}</ul></nav>
+    {get_btn}
   </div>
 </header>
 <main id="main">
@@ -144,7 +149,7 @@ def home(code):
     <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
   </div>
 </section>
-<section class="band">
+<section class="band" id="how">
   <div class="wrap">
     <h2>{h('levels_h2')}</h2>
     <p>{t['levels_p']}</p>
@@ -159,14 +164,14 @@ def home(code):
     <div class="shots">{shots}</div>
   </div>
 </section>
-<section class="private">
+<section class="private" id="private">
   <div class="wrap">
     <h2>{t['private_h2']}</h2>
     <p>{t['private_p']}</p>
     <p><a href="{rel(url(code, 'privacy'))}">{t['private_link']}</a></p>
   </div>
 </section>
-<section>
+<section id="plus">
   <div class="wrap">
     <div class="plus">
       <div><h2>{h('plus_h2')}</h2><p style="margin:0">{t['plus_p']}</p></div>
@@ -174,7 +179,7 @@ def home(code):
     </div>
   </div>
 </section>
-<script src="{rel('/assets/site.js')}" defer></script>
+<script src="{rel('/assets/site.js')}?v={JS_V}" defer></script>
 """
     return head(code, "home", t["home_title"], t["home_desc"], 0).replace("<body>", '<body class="home">') + header(code, "home") + body + footer(code)
 
@@ -290,6 +295,7 @@ NF_JS = """<script>(function () {
   if (!n) return;
   var f = n.content.cloneNode(true);
   document.querySelector(".site-footer").replaceWith(f.querySelector(".site-footer"));
+  [".skip", ".site-header"].forEach(function (q) { document.querySelector(q).replaceWith(f.querySelector(q)); });
   document.querySelector(".nf").replaceWith(f.querySelector(".nf"));
   document.documentElement.lang = n.lang;
   document.title = document.querySelector("h1").textContent + " · Beware of Me";
@@ -301,7 +307,8 @@ for c, _, h, *_ in LANGS:
     block = (f'<div class="wrap nf">\n<div><h1>{T[c]["nf_title"]}</h1><p class="lead">{T[c]["nf_p"]}</p>'
              f'<p><a class="btn" href="{rel(url(c, "home"))}">{T[c]["nf_home"]}</a></p></div>\n{scene(c, 3, T[c]["nf_msg"])}\n</div>')
     foot = footer(c).replace("</main>", "").split("</body>")[0].strip()
-    nf += (block if c == "en" else f'<template data-lang="{c}" lang="{h}">{block}{foot}</template>') + "\n"
+    top = header(c, "home").replace(' aria-current="true"', "").split("<main")[0].strip()
+    nf += (block if c == "en" else f'<template data-lang="{c}" lang="{h}">{top}{block}{foot}</template>') + "\n"
 write("404.html", "\n".join(l for l in head("en", "home", "Page not found · Beware of Me", t["nf_p"], 0).split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l and 'og:url' not in l)
       .replace("<head>", '<head>\n  <meta name="robots" content="noindex">').replace("<body>", '<body class="home full">') + header("en", "home").replace(' aria-current="true"', "") +
       f'<section class="hero">\n{nf}</section>\n' + footer("en").replace("</body>", NF_JS + "</body>"))

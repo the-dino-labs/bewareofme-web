@@ -19,6 +19,7 @@ T = {}
 # ---------------------------------------------------------------- English
 T["en"] = dict(
     skip="Skip to content",
+    menu_label="Menu", menu_how="How it works", menu_private="Privacy", menu_get="Get the app",
     nav_privacy="Privacy", nav_support="Support", nav_legal="Legal notice",
     footer_made="Made by a woman, for women, with the support of The Dino Labs.",
     footer_med="Beware of Me is not a medical app and doesn't give medical advice.",
@@ -93,6 +94,7 @@ T["en"] = dict(
 # ---------------------------------------------------------------- Português (Brasil)
 T["pt-br"] = dict(
     skip="Pular para o conteúdo",
+    menu_label="Menu", menu_how="Como funciona", menu_private="Privacidade", menu_get="Baixar o app",
     nav_privacy="Privacidade", nav_support="Suporte", nav_legal="Aviso legal",
     footer_made="Feito por uma mulher, para mulheres, com o apoio da The Dino Labs.",
     footer_med="O Beware of Me não é um app médico e não dá conselhos médicos.",
@@ -164,6 +166,7 @@ T["pt-br"] = dict(
 # ---------------------------------------------------------------- Português (Portugal)
 T["pt-pt"] = dict(
     skip="Saltar para o conteúdo",
+    menu_label="Menu", menu_how="Como funciona", menu_private="Privacidade", menu_get="Obter a app",
     nav_privacy="Privacidade", nav_support="Apoio", nav_legal="Aviso legal",
     footer_made="Feito por uma mulher, para mulheres, com o apoio da The Dino Labs.",
     footer_med="O Beware of Me não é uma app médica e não dá conselhos médicos.",
@@ -235,6 +238,7 @@ T["pt-pt"] = dict(
 # ---------------------------------------------------------------- Deutsch
 T["de"] = dict(
     skip="Zum Inhalt springen",
+    menu_label="Menü", menu_how="So geht’s", menu_private="Datenschutz", menu_get="App holen",
     nav_privacy="Datenschutz", nav_support="Hilfe", nav_legal="Impressum",
     footer_made="Von einer Frau, für Frauen, mit Unterstützung von The Dino Labs.",
     footer_med="Beware of Me ist keine medizinische App und gibt keinen medizinischen Rat.",

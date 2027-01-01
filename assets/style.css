@@ -24,6 +24,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--surface); color: var(--ink); font: 400 18px/1.6 var(--sans); }
 main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
@@ -45,6 +46,10 @@ p { margin: 0 0 1em; }
 body.home .site-header { background: var(--cream); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .logo img { width: 220px; }
+.menu { display: flex; gap: 4px; margin: 0 auto 0 16px; font-weight: 700; font-size: 16px; }
+.menu a { padding: 8px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; }
+.menu a:hover { background: var(--raised); }
+.site-header .btn { padding: 11px 20px; font-size: 16px; white-space: nowrap; }
 .langs { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 15px; }
 .langs a { display: block; padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--ink-muted); }
 .langs a[aria-current] { background: var(--ink); color: var(--surface); }
@@ -149,6 +154,9 @@ section { padding: 80px 0; }
 .site-footer small { display: block; color: #B5ABA6; margin-top: 6px; }
 
 @media (max-width: 860px) {
+  .menu { display: none; }
+  .site-header .wrap { gap: 10px 12px; }
+  .lang-nav { order: 3; flex-basis: 100%; }
   .qr { display: none; }
   .hero .wrap, .plus { grid-template-columns: minmax(0, 1fr); }
   .hero-shot img { max-width: 300px; }
@@ -159,8 +167,12 @@ section { padding: 80px 0; }
 }
 @media (max-width: 480px) {
   body { font-size: 17px; }
-  .logo img { width: 180px; }
+  .logo img { width: 164px; }
+  .site-header .btn { padding: 10px 16px; font-size: 15px; }
   .shots { gap: 12px; }
   .lvl { padding: 14px; }
   .lvl strong { font-size: 19px; }
+}
+@media (max-width: 350px) {
+  .logo img { width: 124px; }
 }
