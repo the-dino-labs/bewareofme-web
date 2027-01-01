@@ -7,6 +7,7 @@ from privacy_texts import PR
 OUT = sys.argv[1]
 PREVIEW = len(sys.argv) > 2 and sys.argv[2] == 'preview'
 SITE = "https://bewareofme.app/"
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.thedinolabs.bewareofme"
 PAGES = {"home": "", "privacy": "privacy/", "support": "support/", "legal": "legal-notice/"}
 
 
@@ -127,6 +128,7 @@ def home(code):
     <div>
       <h1>{t['hero_h1']}</h1>
       <p class="lead">{t['hero_lead']}</p>
+      <p class="get"><a class="btn" href="{PLAY_URL}">{t['get_android']}</a></p>
       <p class="soon">{t['soon']}</p>
     </div>
     <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
