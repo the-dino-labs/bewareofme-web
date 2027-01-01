@@ -24,7 +24,11 @@
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/youngserif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/style.css?v=85f165ad">
+  <link rel="stylesheet" href="../../assets/style.css?v=ddc5f97c">
+<script>
+document.addEventListener("click", function (e) { document.querySelectorAll(".lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", function (e) { var d = e.key === "Escape" && document.querySelector(".lang[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); } });
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
@@ -32,7 +36,7 @@
   <div class="wrap">
     <a class="logo" href="../../pt-pt/"><img src="../../assets/img/bewareofme-lockup-horizontal.svg" alt="Beware of Me" width="492" height="96"></a>
     <nav class="menu" aria-label="Menu"><a href="../../pt-pt/#how">Como funciona</a><a href="../../pt-pt/#private">Privacidade</a><a href="../../pt-pt/#plus">Plus</a></nav>
-    <nav class="lang-nav" aria-label="Idioma"><ul class="langs"><li><a href="../../support/" hreflang="en" lang="en" title="English">EN</a></li><li><a href="../../pt-br/support/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">BR</a></li><li><a href="../../pt-pt/support/" hreflang="pt-PT" lang="pt-PT" title="Português (Portugal)" aria-current="true">PT</a></li><li><a href="../../de/support/" hreflang="de" lang="de" title="Deutsch">DE</a></li></ul></nav>
+    <details class="lang"><summary aria-label="Idioma: Português (Portugal)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>PT</span></summary><ul class="langs"><li><a href="../../support/" hreflang="en" lang="en">English</a></li><li><a href="../../pt-br/support/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../../pt-pt/support/" hreflang="pt-PT" lang="pt-PT" aria-current="true">Português (Portugal)</a></li><li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li></ul></details>
     <a class="btn" href="../../pt-pt/get/">Obter a app</a>
   </div>
 </header>

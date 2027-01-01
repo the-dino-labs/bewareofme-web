@@ -24,7 +24,11 @@
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/youngserif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/style.css?v=85f165ad">
+  <link rel="stylesheet" href="../../assets/style.css?v=ddc5f97c">
+<script>
+document.addEventListener("click", function (e) { document.querySelectorAll(".lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", function (e) { var d = e.key === "Escape" && document.querySelector(".lang[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); } });
+</script>
 <script>(function () {
   if (document.referrer.indexOf(location.origin + "/") === 0) return;
   if (/android/i.test(navigator.userAgent)) { location.replace("https://play.google.com/store/apps/details?id=com.thedinolabs.bewareofme"); return; }
@@ -40,7 +44,7 @@
   <div class="wrap">
     <a class="logo" href="../../de/"><img src="../../assets/img/bewareofme-lockup-horizontal.svg" alt="Beware of Me" width="492" height="96"></a>
     <nav class="menu" aria-label="Menü"><a href="../../de/#how">So geht’s</a><a href="../../de/#private">Datenschutz</a><a href="../../de/#plus">Plus</a></nav>
-    <nav class="lang-nav" aria-label="Sprache"><ul class="langs"><li><a href="../../get/" hreflang="en" lang="en" title="English">EN</a></li><li><a href="../../pt-br/get/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">BR</a></li><li><a href="../../pt-pt/get/" hreflang="pt-PT" lang="pt-PT" title="Português (Portugal)">PT</a></li><li><a href="../../de/get/" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a></li></ul></nav>
+    <details class="lang"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>DE</span></summary><ul class="langs"><li><a href="../../get/" hreflang="en" lang="en">English</a></li><li><a href="../../pt-br/get/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../../pt-pt/get/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../../de/get/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li></ul></details>
     
   </div>
 </header>

@@ -24,7 +24,11 @@
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/youngserif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/style.css?v=85f165ad">
+  <link rel="stylesheet" href="../../assets/style.css?v=ddc5f97c">
+<script>
+document.addEventListener("click", function (e) { document.querySelectorAll(".lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", function (e) { var d = e.key === "Escape" && document.querySelector(".lang[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); } });
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -32,7 +36,7 @@
   <div class="wrap">
     <a class="logo" href="../../pt-br/"><img src="../../assets/img/bewareofme-lockup-horizontal.svg" alt="Beware of Me" width="492" height="96"></a>
     <nav class="menu" aria-label="Menu"><a href="../../pt-br/#how">Como funciona</a><a href="../../pt-br/#private">Privacidade</a><a href="../../pt-br/#plus">Plus</a></nav>
-    <nav class="lang-nav" aria-label="Idioma"><ul class="langs"><li><a href="../../legal-notice/" hreflang="en" lang="en" title="English">EN</a></li><li><a href="../../pt-br/legal-notice/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-current="true">BR</a></li><li><a href="../../pt-pt/legal-notice/" hreflang="pt-PT" lang="pt-PT" title="Português (Portugal)">PT</a></li><li><a href="../../de/legal-notice/" hreflang="de" lang="de" title="Deutsch">DE</a></li></ul></nav>
+    <details class="lang"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>BR</span></summary><ul class="langs"><li><a href="../../legal-notice/" hreflang="en" lang="en">English</a></li><li><a href="../../pt-br/legal-notice/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../../pt-pt/legal-notice/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../../de/legal-notice/" hreflang="de" lang="de">Deutsch</a></li></ul></details>
     <a class="btn" href="../../pt-br/get/">Baixar o app</a>
   </div>
 </header>

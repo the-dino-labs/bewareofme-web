@@ -63,9 +63,20 @@ def head(code, page, title, desc, depth):
   <link rel="apple-touch-icon" href="{rel("/assets/img/apple-touch-icon.png")}">
   <link rel="preload" href="{rel("/assets/fonts/youngserif-latin.woff2")}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{rel("/assets/style.css")}?v={CSS_V}">
+{LANG_JS}
 </head>
 <body>
 """
+
+
+LABEL = {c: label for c, _, _, label, _ in LANGS}
+GLOBE = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>')
+# Closes the language list on a click elsewhere or Esc. Without it the list still opens and closes from its button.
+LANG_JS = """<script>
+document.addEventListener("click", function (e) { document.querySelectorAll(".lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", function (e) { var d = e.key === "Escape" && document.querySelector(".lang[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); } });
+</script>"""
 
 
 def header(code, page):
@@ -73,7 +84,7 @@ def header(code, page):
     items = []
     for c, _, h, label, _ in LANGS:
         cur = ' aria-current="true"' if c == code else ""
-        items.append(f'<li><a href="{rel(url(c, page))}" hreflang="{h}" lang="{h}" title="{label}"{cur}>{SHORT[c]}</a></li>')
+        items.append(f'<li><a href="{rel(url(c, page))}" hreflang="{h}" lang="{h}"{cur}>{label}</a></li>')
     home_url = rel(url(code, "home"))
     get_btn = "" if page == "get" else f'<a class="btn" href="{rel(url(code, "get"))}">{t["menu_get"]}</a>'
     return f"""<a class="skip" href="#main">{t['skip']}</a>
@@ -81,7 +92,7 @@ def header(code, page):
   <div class="wrap">
     <a class="logo" href="{rel(url(code, 'home'))}"><img src="{rel("/assets/img/bewareofme-lockup-horizontal.svg")}" alt="Beware of Me" width="492" height="96"></a>
     <nav class="menu" aria-label="{t['menu_label']}"><a href="{home_url}#how">{t['menu_how']}</a><a href="{home_url}#private">{t['menu_private']}</a><a href="{home_url}#plus">Plus</a></nav>
-    <nav class="lang-nav" aria-label="{t['lang_label']}"><ul class="langs">{''.join(items)}</ul></nav>
+    <details class="lang"><summary aria-label="{t['lang_label']}: {LABEL[code]}">{GLOBE}<span>{SHORT[code]}</span></summary><ul class="langs">{''.join(items)}</ul></details>
     {get_btn}
   </div>
 </header>
