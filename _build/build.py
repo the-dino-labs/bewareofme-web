@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-import hashlib, os, sys, html
+import hashlib, json, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
-from content import T, LANGS, SHORT, ADDRESS, EMAIL, UPDATED, KW
+from content import T, LANGS, SHORT, ADDRESS, EMAIL, UPDATED, KW, DEMO
 from privacy_texts import PR
 
 OUT = sys.argv[1]
@@ -133,6 +133,23 @@ def play_badge(code):
             f'alt="{html.escape(T[code]["get_android"])}" width="{w}" height="{h}"></a></p>')
 
 
+def demo(code):
+    """Animated walk through the app. Without the script it is a still picture of the second screen."""
+    d = DEMO[code]
+    caps = T[code]["steps"] + [d["done"]]
+    frames = "".join(
+        f'<img class="shot{" on" if n == 2 else ""}" {"src" if n == 2 else "data-src"}="{rel(f"/assets/img/demo-{code}-{n}.webp")}" alt="" width="624" height="1280"{" fetchpriority=high" if n == 2 else ""}>'
+        for n in range(1, 8))
+    captions = "".join(f'<p class="{"on" if i == 0 else ""}">{html.escape(c)}</p>' for i, c in enumerate(caps))
+    return (f'<div class="demo" data-spots="{json.dumps(d["spots"])}" role="group" aria-label="{html.escape(d["alt"])}">'
+            f'<i class="tile a"></i><i class="tile b"></i>'
+            f'<div class="caps" aria-hidden="true">{captions}</div>'
+            f'<div class="phone" aria-hidden="true"><div class="screen">{frames}'
+            f'<span class="finger"></span></div></div>'
+            f'<img class="sent" data-src="{rel(f"/assets/img/demo-{code}-card.webp")}" alt="" width="800" height="{d["card_h"]}">'
+            f'<button type="button" class="pp" data-pause="{d["pause"]}" data-play="{d["play"]}" hidden></button></div>')
+
+
 def home(code):
     t = T[code]
     kw = KW[code]
@@ -157,7 +174,7 @@ def home(code):
       {play_badge(code)}
       <p class="soon">{t['soon']}</p>
     </div>
-    <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
+    {demo(code)}
   </div>
 </section>
 <section class="band" id="how">
