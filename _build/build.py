@@ -189,6 +189,19 @@ GET_JS = """<script>(function () {
 </head>""" % PLAY_URL
 
 
+def scene(code, level, msg, reply=""):
+    """The app's battery with a message under it. level: 0 = full ... 3 = empty, as in T[code]["levels"]."""
+    name, sub, _, col = T[code]["levels"][level]
+    cells = "".join(f'<rect class="cell" style="animation-delay:{.25 + i * .22:.2f}s" x="{45 + i * 194}" y="45" width="173" height="320" rx="70" fill="{col}"/>'
+                    for i in range(4 - level))
+    if level == 3:  # empty: a last sliver of charge
+        cells = f'<rect class="cell blink" x="45" y="45" width="60" height="320" rx="30" fill="{col}"/>'
+    rep = f'<p class="say reply">{html.escape(reply)}</p>' if reply else ""
+    return (f'<div class="scene"><svg viewBox="0 0 900 410" aria-hidden="true"><rect x="8" y="8" width="824" height="394" rx="104" fill="#FFFFFF" stroke="#2E2A2B" stroke-width="16"/>'
+            f'<path d="M852 139h6a36 36 0 0 1 36 36v60a36 36 0 0 1-36 36h-6z" fill="#2E2A2B"/>{cells}</svg>'
+            f'<p class="level"><strong>{name}</strong><small>{sub}</small></p><p class="say">{html.escape(msg)}</p>{rep}</div>')
+
+
 def get(code):
     """Download page, the link for Instagram and other profiles."""
     t = T[code]
@@ -203,7 +216,7 @@ def get(code):
       <p class="soon">{t['soon']}</p>
       <div class="qr"><img src="{rel('/assets/img/qr-get.svg')}" alt="{html.escape(t['get_qr_alt'])}" width="132" height="132"><p><strong>{t['get_qr_strong']}</strong><br>{t['get_qr']}</p></div>
     </div>
-    <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
+    {scene(code, 0, t['get_msg'], t['get_reply'])}
   </div>
 </section>
 """
@@ -262,12 +275,27 @@ for code, prefix, *_ in LANGS:
         write(prefix + sub + "index.html", fn(code))
 CUR[0] = ""
 
-# 404 (English, links to every language home). Absolute links: it is served at any missing path.
+# 404: one file for every missing path, so all languages are in it and a small script shows the right one
+# (English without it). Absolute links, because it is served at any depth.
 CUR[0] = None
 t = T["en"]
-nf_links = " · ".join(f'<a href="{rel(url(c, "home"))}">{label}</a>' for c, _, _, label, _ in LANGS)
-write("404.html", "\n".join(l for l in head("en", "home", "Page not found · Beware of Me", t["nf_p"], 0).split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l and 'og:url' not in l).replace("<head>", '<head>\n  <meta name="robots" content="noindex">') + header("en", "home") +
-      f'<article class="doc"><div class="wrap"><h1>{t["nf_title"]}</h1><p>{t["nf_p"]}</p><p>{nf_links}</p></div></article>\n' + footer("en"))
+NF_JS = """<script>(function () {
+  var l = (navigator.language || "").toLowerCase();
+  var m = /^\\/(pt-br|pt-pt|de)(\\/|$)/.exec(location.pathname);
+  var c = m ? m[1] : l === "pt-pt" ? "pt-pt" : /^pt/.test(l) ? "pt-br" : /^de/.test(l) ? "de" : "en";
+  document.querySelectorAll(".nf").forEach(function (e) {
+    e.hidden = e.dataset.lang !== c;
+    if (!e.hidden) { document.documentElement.lang = e.lang; document.title = e.querySelector("h1").textContent + " · Beware of Me"; }
+  });
+})();</script>
+"""
+nf = "".join(
+    f'<div class="wrap nf" data-lang="{c}" lang="{h}"{"" if c == "en" else " hidden"}>\n<div><h1>{T[c]["nf_title"]}</h1><p class="lead">{T[c]["nf_p"]}</p>'
+    f'<p><a class="btn" href="{rel(url(c, "home"))}">{T[c]["nf_home"]}</a></p></div>\n{scene(c, 3, T[c]["nf_msg"])}\n</div>\n'
+    for c, _, h, *_ in LANGS)
+write("404.html", "\n".join(l for l in head("en", "home", "Page not found · Beware of Me", t["nf_p"], 0).split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l and 'og:url' not in l)
+      .replace("<head>", '<head>\n  <meta name="robots" content="noindex">').replace("<body>", '<body class="home full">') + header("en", "home").replace(' aria-current="true"', "") +
+      f'<section class="hero">\n{nf}</section>\n{NF_JS}' + footer("en"))
 
 CUR[0] = ""
 urls = [SITE.rstrip("/") + url(c, p) for c, *_ in LANGS for p in PAGES]
