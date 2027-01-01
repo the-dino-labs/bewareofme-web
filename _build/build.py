@@ -286,19 +286,25 @@ NF_JS = """<script>(function () {
   var l = (navigator.language || "").toLowerCase();
   var m = /^\\/(pt-br|pt-pt|de)(\\/|$)/.exec(location.pathname);
   var c = m ? m[1] : l === "pt-pt" ? "pt-pt" : /^pt/.test(l) ? "pt-br" : /^de/.test(l) ? "de" : "en";
-  document.querySelectorAll(".nf").forEach(function (e) {
-    e.hidden = e.dataset.lang !== c;
-    if (!e.hidden) { document.documentElement.lang = e.lang; document.title = e.querySelector("h1").textContent + " · Beware of Me"; }
-  });
+  var n = document.querySelector('template[data-lang="' + c + '"]');
+  if (!n) return;
+  var f = n.content.cloneNode(true);
+  document.querySelector(".site-footer").replaceWith(f.querySelector(".site-footer"));
+  document.querySelector(".nf").replaceWith(f.querySelector(".nf"));
+  document.documentElement.lang = n.lang;
+  document.title = document.querySelector("h1").textContent + " · Beware of Me";
 })();</script>
 """
-nf = "".join(
-    f'<div class="wrap nf" data-lang="{c}" lang="{h}"{"" if c == "en" else " hidden"}>\n<div><h1>{T[c]["nf_title"]}</h1><p class="lead">{T[c]["nf_p"]}</p>'
-    f'<p><a class="btn" href="{rel(url(c, "home"))}">{T[c]["nf_home"]}</a></p></div>\n{scene(c, 3, T[c]["nf_msg"])}\n</div>\n'
-    for c, _, h, *_ in LANGS)
+# Other languages sit in <template>, which browsers never display, whatever happens to the stylesheet or the script.
+nf = ""
+for c, _, h, *_ in LANGS:
+    block = (f'<div class="wrap nf">\n<div><h1>{T[c]["nf_title"]}</h1><p class="lead">{T[c]["nf_p"]}</p>'
+             f'<p><a class="btn" href="{rel(url(c, "home"))}">{T[c]["nf_home"]}</a></p></div>\n{scene(c, 3, T[c]["nf_msg"])}\n</div>')
+    foot = footer(c).replace("</main>", "").split("</body>")[0].strip()
+    nf += (block if c == "en" else f'<template data-lang="{c}" lang="{h}">{block}{foot}</template>') + "\n"
 write("404.html", "\n".join(l for l in head("en", "home", "Page not found · Beware of Me", t["nf_p"], 0).split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l and 'og:url' not in l)
       .replace("<head>", '<head>\n  <meta name="robots" content="noindex">').replace("<body>", '<body class="home full">') + header("en", "home").replace(' aria-current="true"', "") +
-      f'<section class="hero">\n{nf}</section>\n{NF_JS}' + footer("en"))
+      f'<section class="hero">\n{nf}</section>\n' + footer("en").replace("</body>", NF_JS + "</body>"))
 
 CUR[0] = ""
 urls = [SITE.rstrip("/") + url(c, p) for c, *_ in LANGS for p in PAGES]
