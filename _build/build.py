@@ -100,6 +100,9 @@ def header(code, page):
 """
 
 
+INSTAGRAM = '<a href="https://www.instagram.com/bewareofmeapp/" rel="me noopener">%s</a>'
+
+
 def footer(code):
     t = T[code]
     return f"""</main>
@@ -117,6 +120,7 @@ def footer(code):
         <li><a href="{rel(url(code, 'support'))}">{t['nav_support']}</a></li>
         <li><a href="{rel(url(code, 'legal'))}">{t['nav_legal']}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li>{INSTAGRAM % "Instagram"}</li>
       </ul>
     </nav>
   </div>
@@ -322,6 +326,7 @@ def get(code):
       <p class="lead">{t['get_lead']}</p>
       {play_badge(code)}
       <p class="soon">{t['soon']}</p>
+      <p class="follow">{t['get_ig'].format(ig=INSTAGRAM % "@bewareofmeapp")}</p>
       <div class="qr"><img src="{rel('/assets/img/qr-get.svg')}" alt="{html.escape(t['get_qr_alt'])}" width="132" height="132"><p><strong>{t['get_qr_strong']}</strong><br>{t['get_qr']}</p></div>
     </div>
     {scene(code, 0, t['get_msg'], t['get_reply'])}
