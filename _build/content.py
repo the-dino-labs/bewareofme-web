@@ -360,15 +360,15 @@ KW = {
 # spots: where the finger taps in each frame, in % of the screen. msg: the message exactly as the app writes it.
 DEMO = {
  "en": dict(done='Fair warning given.', pause='Pause animation', play='Play animation',
-   alt="How Beware of Me works: pick your battery level, add a reason, send it. Alex gets one picture with your battery and your message.",
+   alt="How Beware of Me works: pick your battery level, add a reason, send it. The other person gets one picture with your battery and your message.",
    spots=[[42.0, 28.7], [31.2, 77.2], [14.1, 28.3], [49.0, 57.9], [50.0, 94.8], [50.0, 84.5], [50.0, 81.8]], card_h=617),
  "pt-br": dict(done='Aviso dado.', pause='Pausar animação', play='Reproduzir animação',
-   alt='Como o Beware of Me funciona: escolha o nível da bateria, acrescente um motivo e envie. Alex recebe uma imagem com a sua bateria e a sua mensagem.',
+   alt='Como o Beware of Me funciona: escolha o nível da bateria, acrescente um motivo e envie. A outra pessoa recebe uma imagem com a sua bateria e a sua mensagem.',
    spots=[[42.0, 33.4], [31.9, 77.2], [13.7, 28.3], [49.0, 57.9], [50.0, 94.8], [50.0, 84.5], [50.0, 84.4]], card_h=617),
  "pt-pt": dict(done='Aviso dado.', pause='Pausar animação', play='Reproduzir animação',
-   alt='Como funciona o Beware of Me: escolha o nível da bateria, junte um motivo e envie. Alex recebe uma imagem com a sua bateria e a sua mensagem.',
+   alt='Como funciona o Beware of Me: escolha o nível da bateria, junte um motivo e envie. A outra pessoa recebe uma imagem com a sua bateria e a sua mensagem.',
    spots=[[42.0, 28.7], [31.9, 77.2], [13.7, 28.3], [49.0, 57.9], [50.0, 94.8], [50.0, 84.5], [50.0, 84.4]], card_h=656),
  "de": dict(done='Fair gewarnt.', pause='Animation anhalten', play='Animation abspielen',
-   alt='So funktioniert Beware of Me: Akkustand wählen, Grund hinzufügen, senden. Alex bekommt ein Bild mit deinem Akku und deiner Nachricht.',
+   alt='So funktioniert Beware of Me: Akkustand wählen, Grund hinzufügen, senden. Die andere Person bekommt ein Bild mit deinem Akku und deiner Nachricht.',
    spots=[[42.0, 33.4], [32.5, 77.2], [14.6, 28.3], [49.0, 59.4], [50.0, 94.8], [50.0, 84.5], [50.0, 88.8]], card_h=656),
 }
