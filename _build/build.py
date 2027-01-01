@@ -8,7 +8,7 @@ OUT = sys.argv[1]
 PREVIEW = len(sys.argv) > 2 and sys.argv[2] == 'preview'
 SITE = "https://bewareofme.app/"
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.thedinolabs.bewareofme"
-PAGES = {"home": "", "privacy": "privacy/", "support": "support/", "legal": "legal-notice/"}
+PAGES = {"home": "", "privacy": "privacy/", "support": "support/", "legal": "legal-notice/", "get": "get/"}
 
 
 def url(code, page):
@@ -107,6 +107,13 @@ def footer(code):
 """
 
 
+def play_badge(code):
+    """Google's official badge, unaltered. The files have a built-in margin, larger in the English one."""
+    w, h = (241, 93) if code == "en" else (210, 81)
+    return (f'<p class="get"><a class="gplay gplay-{code}" href="{PLAY_URL}"><img src="{rel(f"/assets/img/google-play-{code}.png")}" '
+            f'alt="{html.escape(T[code]["get_android"])}" width="{w}" height="{h}"></a></p>')
+
+
 def home(code):
     t = T[code]
     kw = KW[code]
@@ -128,7 +135,7 @@ def home(code):
     <div>
       <h1>{t['hero_h1']}</h1>
       <p class="lead">{t['hero_lead']}</p>
-      <p class="get"><a class="btn" href="{PLAY_URL}">{t['get_android']}</a></p>
+      {play_badge(code)}
       <p class="soon">{t['soon']}</p>
     </div>
     <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
@@ -167,6 +174,41 @@ def home(code):
 <script src="{rel('/assets/site.js')}" defer></script>
 """
     return head(code, "home", t["home_title"], t["home_desc"], 0).replace("<body>", '<body class="home">') + header(code, "home") + body + footer(code)
+
+
+# Runs only for people who arrive from outside the site (Instagram, a QR code), so the language
+# links keep working. Android goes straight to Google Play; others get the page in their language.
+GET_JS = """<script>(function () {
+  if (document.referrer.indexOf(location.origin + "/") === 0) return;
+  if (/android/i.test(navigator.userAgent)) { location.replace("%s"); return; }
+  if (location.pathname !== "/get/") return;
+  var l = (navigator.language || "").toLowerCase();
+  var p = l === "pt-pt" ? "pt-pt" : /^pt/.test(l) ? "pt-br" : /^de/.test(l) ? "de" : "";
+  if (p) location.replace("/" + p + "/get/");
+})();</script>
+</head>""" % PLAY_URL
+
+
+def get(code):
+    """Download page, the link for Instagram and other profiles."""
+    t = T[code]
+    body = f"""<section class="hero get-page">
+  <i class="tile" style="width:200px;height:200px;background:var(--mosaic-lime);right:-60px;top:20px;opacity:.5"></i>
+  <i class="tile" style="width:120px;height:120px;background:var(--mosaic-butter);left:-40px;bottom:30px;opacity:.6"></i>
+  <div class="wrap">
+    <div>
+      <h1>{t['get_h1']}</h1>
+      <p class="lead">{t['get_lead']}</p>
+      {play_badge(code)}
+      <p class="soon">{t['soon']}</p>
+      <div class="qr"><img src="{rel('/assets/img/qr-get.svg')}" alt="{html.escape(t['get_qr_alt'])}" width="132" height="132"><p><strong>{t['get_qr_strong']}</strong><br>{t['get_qr']}</p></div>
+    </div>
+    <div class="hero-shot"><img src="{rel(f'/assets/img/shot-{code}-1.webp')}" alt="{html.escape(t['hero_alt'])}" width="540" height="960" fetchpriority="high"></div>
+  </div>
+</section>
+"""
+    top = head(code, "get", t["get_title"], t["get_desc"], 1).replace("<body>", '<body class="home">').replace("</head>", GET_JS)
+    return top + header(code, "get") + body + footer(code)
 
 
 def doc(code, page, title, desc, inner):
@@ -215,7 +257,7 @@ def write(relpath, text):
 
 
 for code, prefix, *_ in LANGS:
-    for sub, fn in (("", home), ("privacy/", privacy), ("support/", support), ("legal-notice/", legal)):
+    for sub, fn in (("", home), ("privacy/", privacy), ("support/", support), ("legal-notice/", legal), ("get/", get)):
         CUR[0] = prefix + sub
         write(prefix + sub + "index.html", fn(code))
 CUR[0] = ""
