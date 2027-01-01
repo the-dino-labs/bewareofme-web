@@ -43,7 +43,7 @@ T["en"] = dict(
             ("Running low", "A little help, please", 30, "#F0A85A"), ("Running on empty", "Approach with snacks", 10, "#E0796B")],
     shots_h2="Say it your way.",
     shots_alt=["Add a reason or a request", "Send it with any app", "Ready for PMS, period and perimenopause", "Message styles: caring, direct or playful"],
-    cards=[("Any app", "WhatsApp, Telegram, Signal, SMS, email or your Stories. The people you send it to don't need the app."),
+    cards=[("Any app", "WhatsApp, Telegram, Signal, SMS, email or your Stories. Only you need Beware of Me. The people you write to don't have to install it."),
            ("Your style", "Five message styles: caring, direct, playful, few words or poetic. The same news, in the tone that fits you."),
            ("Your language. Theirs too.", "English, Português (Brasil), Português (Portugal) and Deutsch. Messages can go out in the language your people speak.")],
     private_h2="Private by design.",
@@ -58,7 +58,7 @@ T["en"] = dict(
     sup_contact="Email us",
     faq_h2="Questions people ask",
     faq=[
-        ("Do the people I send messages to need the app?", "No. They get a normal message in WhatsApp, Telegram, SMS, email or whichever app you pick."),
+        ("Do the people I send messages to need Beware of Me?", "No. They get a normal message in WhatsApp, Telegram, SMS, email or whichever app you pick."),
         ("I bought Plus. How do I get it on a new phone?", "Sign in with the same Google Play or App Store account, open Beware of Me, go to Settings and tap \u201cRestore purchases\u201d."),
         ("How do I move my history to a new phone?", "In Settings, export your data to a file, then import that file in the app on your new phone. We can't do this for you, because we never have your data."),
         ("How do I delete my data?", "In Settings, choose to erase all data. Uninstalling the app also deletes everything it stored on your phone."),
@@ -118,7 +118,7 @@ T["pt-br"] = dict(
             ("Fraca", "Uma ajudinha, por favor", 30, "#F0A85A"), ("Zerada", "Chegue com petiscos", 10, "#E0796B")],
     shots_h2="Do seu jeito.",
     shots_alt=["Acrescente um motivo ou um pedido", "Envie por qualquer app", "Pronto para TPM, menstruação e perimenopausa", "Estilos de mensagem: carinhoso, direto ou bem-humorado"],
-    cards=[("Qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou seus stories. Quem recebe não precisa ter o app."),
+    cards=[("Qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou seus stories. Só você precisa do Beware of Me. Quem recebe a mensagem não precisa instalar nada."),
            ("Seu estilo", "Cinco estilos de mensagem: carinhoso, direto, bem-humorado, poucas palavras ou poético. A mesma notícia, no tom que combina com você."),
            ("Seu idioma. E o deles.", "Português (Brasil), Português (Portugal), English e Deutsch. As mensagens podem sair no idioma de quem recebe.")],
     private_h2="Privado de verdade.",
@@ -132,7 +132,7 @@ T["pt-br"] = dict(
     sup_contact="Mande um e-mail",
     faq_h2="Perguntas frequentes",
     faq=[
-        ("Quem recebe minhas mensagens precisa ter o app?", "Não. A pessoa recebe uma mensagem normal no WhatsApp, Telegram, SMS, e-mail ou no app que você escolher."),
+        ("Quem recebe minhas mensagens precisa ter o Beware of Me?", "Não. A pessoa recebe uma mensagem normal no WhatsApp, Telegram, SMS, e-mail ou no app que você escolher."),
         ("Comprei o Plus. Como uso no celular novo?", "Entre com a mesma conta do Google Play ou da App Store, abra o Beware of Me, vá em Configurações e toque em \u201cRestaurar compras\u201d."),
         ("Como passo meu histórico para um celular novo?", "Nas Configurações, exporte seus dados para um arquivo e importe esse arquivo no app do celular novo. Não conseguimos fazer isso por você, porque nunca temos seus dados."),
         ("Como apago meus dados?", "Nas Configurações, escolha apagar todos os dados. Desinstalar o app também apaga tudo o que ele guardou no celular."),
@@ -190,7 +190,7 @@ T["pt-pt"] = dict(
             ("Em baixo", "Uma ajudinha, por favor", 30, "#F0A85A"), ("Sem bateria", "Aproximar com snacks", 10, "#E0796B")],
     shots_h2="À sua maneira.",
     shots_alt=["Junte um motivo ou um pedido", "Envie por qualquer app", "Pronta para TPM, menstruação e perimenopausa", "Estilos de mensagem: carinhoso, direto ou bem-humorado"],
-    cards=[("Qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou as suas stories. Quem recebe não precisa de ter a app."),
+    cards=[("Qualquer app", "WhatsApp, Telegram, Signal, SMS, e-mail ou as suas stories. Só quem envia precisa do Beware of Me. Quem recebe a mensagem não tem de instalar nada."),
            ("O seu estilo", "Cinco estilos de mensagem: carinhoso, direto, bem-humorado, poucas palavras ou poético. A mesma notícia, no tom que combina consigo."),
            ("A sua língua. E a deles.", "Português (Portugal), Português (Brasil), English e Deutsch. As mensagens podem seguir na língua de quem as recebe.")],
     private_h2="Privado de raiz.",
@@ -204,7 +204,7 @@ T["pt-pt"] = dict(
     sup_contact="Enviar e-mail",
     faq_h2="Perguntas frequentes",
     faq=[
-        ("Quem recebe as minhas mensagens precisa da app?", "Não. Recebe uma mensagem normal no WhatsApp, Telegram, SMS, e-mail ou na app que escolher."),
+        ("Quem recebe as minhas mensagens precisa de ter o Beware of Me?", "Não. Recebe uma mensagem normal no WhatsApp, Telegram, SMS, e-mail ou na app que escolher."),
         ("Comprei o Plus. Como o uso num telemóvel novo?", "Entre com a mesma conta do Google Play ou da App Store, abra o Beware of Me, vá a Definições e toque em \u201cRestaurar compras\u201d."),
         ("Como passo o histórico para um telemóvel novo?", "Nas Definições, exporte os seus dados para um ficheiro e importe esse ficheiro na app do telemóvel novo. Não o podemos fazer por si, porque nunca temos os seus dados."),
         ("Como apago os meus dados?", "Nas Definições, escolha apagar todos os dados. Desinstalar a app também apaga tudo o que ela guardou no telemóvel."),
@@ -262,7 +262,7 @@ T["de"] = dict(
             ("Schwach", "Ein bisschen Hilfe, bitte", 30, "#F0A85A"), ("Leer", "Nur mit Snacks nähern", 10, "#E0796B")],
     shots_h2="In deinem Ton.",
     shots_alt=["Füge einen Grund oder eine Bitte hinzu", "Schick es über jede App", "Bereit für PMS, Periode und Perimenopause", "Nachrichten-Stile: liebevoll, direkt oder mit Humor"],
-    cards=[("Jede App", "WhatsApp, Telegram, Signal, SMS, E-Mail oder deine Story. Wer die Nachricht bekommt, braucht die App nicht."),
+    cards=[("Jede App", "WhatsApp, Telegram, Signal, SMS, E-Mail oder deine Story. Nur du brauchst Beware of Me. Wer deine Nachricht bekommt, muss nichts installieren."),
            ("Dein Stil", "Fünf Nachrichten-Stile: liebevoll, direkt, mit Humor, kurz und knapp oder poetisch. Dieselbe Nachricht, in dem Ton, der zu dir passt."),
            ("Deine Sprache. Und ihre.", "Deutsch, English, Português (Brasil) und Português (Portugal). Nachrichten können in der Sprache deiner Leute rausgehen.")],
     private_h2="Privat von Anfang an.",
@@ -276,7 +276,7 @@ T["de"] = dict(
     sup_contact="Schreib uns",
     faq_h2="Häufige Fragen",
     faq=[
-        ("Brauchen die Empfänger die App?", "Nein. Sie bekommen eine ganz normale Nachricht per WhatsApp, Telegram, SMS, E-Mail oder über die App, die du wählst."),
+        ("Brauchen die Empfänger Beware of Me?", "Nein. Sie bekommen eine ganz normale Nachricht per WhatsApp, Telegram, SMS, E-Mail oder über die App, die du wählst."),
         ("Ich habe Plus gekauft. Wie bekomme ich es auf ein neues Handy?", "Melde dich mit demselben Google Play- oder App Store-Konto an, öffne Beware of Me, geh in die Einstellungen und tippe auf \u201eKäufe wiederherstellen\u201c."),
         ("Wie nehme ich meinen Verlauf auf ein neues Handy mit?", "Exportiere deine Daten in den Einstellungen in eine Datei und importiere sie in der App auf dem neuen Handy. Wir können das nicht für dich machen, weil wir deine Daten nie haben."),
         ("Wie lösche ich meine Daten?", "Wähle in den Einstellungen „Alle Daten löschen“. Wenn du die App deinstallierst, wird ebenfalls alles gelöscht, was sie auf dem Handy gespeichert hat."),
@@ -310,7 +310,7 @@ T["de"] = dict(
 # ---- Redesign additions (landing page) ----
 X = {
  "en": dict(
-   today="Today", pick="Tap a level", sent_via="Sent with WhatsApp · they don't need the app",
+   today="Today", pick="Tap a level", sent_via="Sent with WhatsApp · only you need Beware of Me",
    msgs=["⚡ Fully charged today. Bring on the plans!", "🔋 Half way today. Go easy on me, please.", "🪫 Running low today. A quiet evening would help.", "🪫 Running on empty. Approach with snacks."],
    steps_h2="One tap. No long texts.", steps=["Pick your level", "Add a reason or a request", "Send it with any app"],
    styles_h2="Same news. Your tone.", styles_p="Five message styles. With Plus, a different one for each person.", sample="Sample messages",
@@ -319,7 +319,7 @@ X = {
    langs_h2="Your language. Theirs too.", langs_p="Use the app in one language and send messages in another. Each person can get them in their own language: English for one, German or Portuguese for another.",
  ),
  "pt-br": dict(
-   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · quem recebe não precisa do app",
+   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · só você precisa do Beware of Me",
    msgs=["⚡ Carregada hoje. Pode mandar os planos!", "🔋 Pela metade hoje. Pega leve comigo, por favor.", "🪫 Fraca hoje. Uma noite tranquila ajudaria.", "🪫 Zerada. Chegue com petiscos."],
    steps_h2="Um toque. Nada de textão.", steps=["Escolha seu nível", "Acrescente um motivo ou um pedido", "Envie por qualquer app"],
    styles_h2="A mesma notícia. No seu tom.", styles_p="Cinco estilos de mensagem. Com o Plus, um diferente para cada pessoa.", sample="Mensagens de exemplo",
@@ -328,7 +328,7 @@ X = {
    langs_h2="Seu idioma. E o deles.", langs_p="Use o app num idioma e envie as mensagens em outro. Cada pessoa pode receber no seu próprio idioma: inglês para uma, alemão ou português para outra.",
  ),
  "pt-pt": dict(
-   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · quem recebe não precisa da app",
+   today="Hoje", pick="Toque num nível", sent_via="Enviado pelo WhatsApp · quem recebe não precisa do Beware of Me",
    msgs=["⚡ Carregada hoje. Venham os planos!", "🔋 A meio gás hoje. Com calma comigo, por favor.", "🪫 Em baixo hoje. Uma noite calma ajudava.", "🪫 Sem bateria. Aproximar com snacks."],
    steps_h2="Um toque. Sem textos longos.", steps=["Escolha o seu nível", "Junte um motivo ou um pedido", "Envie por qualquer app"],
    styles_h2="A mesma notícia. No seu tom.", styles_p="Cinco estilos de mensagem. Com o Plus, um diferente para cada pessoa.", sample="Mensagens de exemplo",
@@ -337,7 +337,7 @@ X = {
    langs_h2="A sua língua. E a deles.", langs_p="Use a app numa língua e envie as mensagens noutra. Cada pessoa pode receber na sua própria língua: inglês para uma, alemão ou português para outra.",
  ),
  "de": dict(
-   today="Heute", pick="Tippe auf ein Level", sent_via="Per WhatsApp gesendet · die anderen brauchen die App nicht",
+   today="Heute", pick="Tippe auf ein Level", sent_via="Per WhatsApp gesendet · nur du brauchst Beware of Me",
    msgs=["⚡ Heute voll aufgeladen. Her mit den Plänen!", "🔋 Heute halb voll. Bitte sanft mit mir.", "🪫 Heute schwach. Ein ruhiger Abend wäre schön.", "🪫 Akku leer. Nur mit Snacks nähern."],
    steps_h2="Ein Tipp. Keine langen Texte.", steps=["Wähle dein Level", "Füge einen Grund oder eine Bitte hinzu", "Schick es über jede App"],
    styles_h2="Dieselbe Nachricht. Dein Ton.", styles_p="Fünf Nachrichten-Stile. Mit Plus für jede Person ein eigener.", sample="Beispielnachrichten",
